@@ -1,0 +1,1637 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Oakbridge Investment Holdings — Acquiring and Growing Established UK Businesses</title>
+  <meta name="description" content="Operator-led acquisitions: Oakbridge partners with owners to preserve legacy and grow established UK businesses." />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ====================================================================== */
+    /* Reset & Base                                                           */
+    /* ====================================================================== */
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:#0e2230;background: #f6f4f0;line-height:1.6;-webkit-font-smoothing:antialiased;}
+    img{max-width:100%;height:auto;display:block}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+
+    /* ====================================================================== */
+    /* Design tokens                                                           */
+    /* ====================================================================== */
+    :root{
+      --accent:#cfa11b; /* gold */
+      --accent-2:#b58f15;
+      --nav-bg:rgba(10,20,34,0.72);
+      --nav-height:78px;
+      --max-width:1200px;
+      --glass:rgba(255,255,255,0.04);
+      --cream:#f3efe8;
+      --muted:#6b7280;
+      --card-bg:#ffffff;
+      --shadow:0 10px 30px rgba(11,18,24,0.06);
+      --rounded:12px;
+      --ease: cubic-bezier(.2,.9,.3,1);
+    }
+
+    /* Utility containers */
+    .wrap{max-width:var(--max-width);margin:0 auto;padding:0 28px}
+    .center{text-align:center}
+    .muted{color:var(--muted)}
+
+    /* ====================================================================== */
+    /* Navigation                                                               */
+    /* ====================================================================== */
+    header{position:sticky;top:0;z-index:60;background:linear-gradient(180deg,var(--nav-bg),rgba(8,18,31,0.2));backdrop-filter:blur(6px);border-bottom:1px solid rgba(255,255,255,0.02)}
+    .nav-inner{height:var(--nav-height);display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;gap:16px;align-items:center}
+    .brand .logo{font-family:Merriweather,serif;font-weight:900;letter-spacing:2px;color:var(--accent);font-size:20px}
+    .brand .sub{font-size:12px;color:#e6e9ee}
+
+    nav{display:flex;align-items:center;gap:18px}
+    nav ul{display:flex;gap:22px;align-items:center;margin:0;padding:0;list-style:none}
+    nav a{color:#e7eef9;padding:6px 8px;border-radius:6px;font-weight:600}
+    nav a:hover{color:var(--accent)}
+    .cta{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#071426;padding:10px 18px;border-radius:8px;font-weight:800}
+
+    /* Mobile menu */
+    .hamburger{display:none}
+    .mobile-toggle{display:none}
+
+    /* ====================================================================== */
+    /* HERO                                                                     */
+    /* ====================================================================== */
+    .hero{position:relative;min-height:760px;display:flex;align-items:center;color:white;padding:56px 0 40px}
+    .hero-media{position:absolute;inset:0;z-index:0;overflow:hidden}
+    .hero-media img{width:110%;height:100%;object-fit:cover;object-position:center;transform:scale(1.06);filter:contrast(.92) saturate(.9);}
+    .hero-sheen{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,18,33,0.55),rgba(7,18,33,0.65));mix-blend-mode:multiply}
+
+    .hero-content{position:relative;z-index:2;padding:28px 0}
+    .kicker{display:inline-block;padding:8px 14px;border-radius:22px;border:1px solid rgba(255,255,255,0.12);letter-spacing:2px;font-size:12px;color:rgba(255,255,255,0.9);background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);}
+
+    h1.h1{font-family:Merriweather,serif;font-weight:900;font-size:72px;margin:18px 0 10px;line-height:0.98;text-shadow:0 6px 30px rgba(7,12,25,0.25)}
+    h1 .accent{color:var(--accent);padding:0 6px;border-radius:4px}
+    .lead{max-width:840px;color:rgba(235,243,255,0.92);font-size:18px}
+
+    .hero-actions{display:flex;gap:14px;margin-top:26px;align-items:center}
+    .btn-ghost{border:1px solid rgba(255,255,255,0.14);padding:12px 16px;border-radius:10px;background:transparent;color:#e9f2ff;font-weight:700}
+
+    /* subtle floating accent */
+    .hero-accent{position:absolute;right:6%;bottom:10%;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle at 20% 20%, rgba(207,161,27,0.16), rgba(181,143,21,0.04));filter:blur(36px);z-index:1}
+
+    /* ====================================================================== */
+    /* SECTION TYPOGRAPHY & LAYOUT                                               */
+    /* ====================================================================== */
+    section{padding:84px 0}
+    .section-header{display:flex;align-items:center;gap:28px;flex-direction:column}
+    .eyebrow{color:var(--muted);letter-spacing:2px;font-size:12px;margin-bottom:8px}
+    .section-title{font-family:Merriweather,serif;font-weight:800;font-size:36px;margin:6px 0 12px;color:#081426}
+    .section-sub{max-width:760px;color:var(--muted);font-size:15px}
+
+    /* Grid utilities */
+    .grid-2{display:grid;grid-template-columns:1fr 420px;gap:42px;align-items:start}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+
+    /* Two column layout for many sections */
+    .two-col{display:grid;grid-template-columns:1fr 460px;gap:48px;align-items:start}
+    .card-list{display:flex;flex-direction:column;gap:18px}
+
+    /* Criteria list styles */
+    .criteria-item{background:linear-gradient(180deg,#ffffff,#faf7f3);padding:18px;border-radius:8px;display:flex;gap:14px;align-items:flex-start;box-shadow:0 6px 18px rgba(11,18,24,0.04)}
+    .criteria-item .dot{width:44px;height:44px;border-radius:50%;background:var(--nav-height);display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,var(--accent),var(--accent-2));color:#081424;font-weight:700}
+    .criteria-item h4{margin:0;font-weight:700;color:#0e1630}
+    .criteria-item p{margin:6px 0 0;color:var(--muted);font-size:14px}
+
+    /* ====================================================================== */
+    /* PROPOSITION CARDS                                                         */
+    /* ====================================================================== */
+    .prop-card{background:linear-gradient(180deg,#ffffff,#fbf9f6);padding:28px;border-radius:14px;box-shadow:var(--shadow);min-height:180px;display:flex;flex-direction:column;justify-content:flex-start}
+    .prop-ico{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:12px}
+    .prop-card h3{margin:0 0 8px;font-family:Merriweather,serif}
+    .prop-card p{margin:0;color:var(--muted)}
+
+    /* ====================================================================== */
+    /* DETAILS / ASIDE CARDS                                                      */
+    /* ====================================================================== */
+    .aside-card{background:#fff;padding:20px;border-radius:12px;box-shadow:0 8px 30px rgba(12,20,28,0.04);border:1px solid rgba(12,20,28,0.03)}
+    .aside-card h4{margin:0 0 6px}
+    .aside-card p{margin:0;color:var(--muted)}
+
+    
+    /* ====================================================================== */
+    /* FOUNDERS TIMELINE & CARDS                                                  */
+    /* ====================================================================== */
+    .founders-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+    .founder{display:flex;gap:18px;background:linear-gradient(180deg,#fff,#fbf9f6);padding:18px;border-radius:12px;align-items:flex-start;box-shadow:var(--shadow)}
+    .avatar{width:126px;height:126px;border-radius:12px;background:linear-gradient(180deg,#efefef,#dcd8d2);display:flex;align-items:center;justify-content:center;font-weight:800;color:#1a2b36;font-size:22px}
+    .founder h4{margin:0 0 6px}
+
+    .timeline{position:relative;padding-left:36px;border-left:2px dashed rgba(12,20,28,0.06)}
+    .timeline-item{position:relative;padding:18px 0}
+    /* Listing moved left; dots positioned well into the left gutter (very far to the left) */
+    .timeline-item::before{content:'';position:absolute;left:-64px;top:18px;width:18px;height:18px;border-radius:50%;background:linear-gradient(90deg,var(--accent),var(--accent-2));box-shadow:0 8px 26px rgba(171,129,22,0.14)}
+
+    /* ====================================================================== */
+    /* CRITERIA / LISTS                                                           */
+    /* ====================================================================== */
+    .criteria-item{display:flex;gap:14px;align-items:flex-start;background:linear-gradient(180deg,#fff,#fcfbf8);padding:16px;border-radius:12px;border:1px solid rgba(12,18,24,0.03);box-shadow:0 8px 28px rgba(12,18,24,0.03)}
+    .criteria-badge{min-width:56px;height:56px;border-radius:12px;background:linear-gradient(180deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:800;color:#072028}
+    .criteria-item h4{margin:0;font-family:Merriweather,serif}
+    .criteria-item p{margin:6px 0 0;color:var(--muted)}
+
+    /* ====================================================================== */
+    /* CONTACT / FORM                                                            */
+    /* ====================================================================== */
+    .contact-grid{display:grid;grid-template-columns:1fr 380px;gap:28px;align-items:start}
+    .form-card{background:linear-gradient(180deg,#fff,#fbf9f6);padding:22px;border-radius:12px;box-shadow:var(--shadow)}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    label{display:block;font-size:13px;margin-bottom:6px;color:#0e2430;font-weight:700}
+    input[type=text],input[type=email],textarea,select{width:100%;padding:12px;border-radius:10px;border:1px solid #eaebea;background:white;font-size:14px}
+    textarea{min-height:140px;resize:vertical}
+    .submit{background:linear-gradient(90deg,var(--accent),var(--accent-2));padding:12px 16px;border-radius:8px;border:none;font-weight:800;cursor:pointer}
+
+    .helper{font-size:13px;color:var(--muted)}
+
+    /* Fancy file input */
+    .file-input{display:flex;gap:12px;align-items:center}
+    .file-label{padding:10px 12px;border-radius:8px;border:1px dashed rgba(12,18,24,0.06);background:#fff;cursor:pointer}
+
+    /* ====================================================================== */
+    /* TESTIMONIALS & FAQ                                                         */
+    /* ====================================================================== */
+    .testimonials{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .test-card{background:linear-gradient(180deg,#ffffff,#fbf9f6);padding:18px;border-radius:12px;box-shadow:var(--shadow)}
+    .faq{display:grid;gap:12px}
+    .faq-item{background:#fff;padding:14px;border-radius:10px;border:1px solid rgba(12,18,24,0.03)}
+    .faq-question{display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+    .faq-answer{margin-top:8px;color:var(--muted);display:none}
+
+    /* ====================================================================== */
+    /* FOOTER                                                                    */
+    /* ====================================================================== */
+    footer{background:#081426;color:#cfe1f3;padding:48px 0}
+    .footer-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px}
+    .socials{display:flex;gap:12px}
+    .small{font-size:13px;color:rgba(255,255,255,0.8)}
+
+    /* ====================================================================== */
+    /* RESPONSIVE                                                                */
+    /* ====================================================================== */
+    @media (max-width:1024px){
+      h1.h1{font-size:56px}
+      .grid-2{grid-template-columns:1fr 360px}
+      .hero{min-height:640px}
+    }
+
+    @media (max-width:860px){
+      .grid-2{grid-template-columns:1fr}
+      .grid-3{grid-template-columns:1fr}
+      .founders-grid{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+      .hero{min-height:520px;padding:36px 0}
+      h1.h1{font-size:42px}
+      .hero-media img{transform:scale(1.12)}
+    }
+
+    @media (max-width:640px){
+      .wrap{padding:0 18px}
+      .hero{min-height:420px}
+      nav ul{display:none}
+      .hamburger{display:block}
+      .brand .logo{font-size:18px}
+
+      .hero-actions{flex-direction:column;align-items:flex-start}
+      .hero-accent{display:none}
+
+    }
+
+    /* Smooth scroll */
+    html{scroll-behavior:smooth}
+
+    /* Focus styles */
+    a:focus,button:focus,input:focus,textarea:focus{outline:3px solid rgba(207,161,27,0.18);outline-offset:2px}
+
+    /* tiny animations */
+    .fade-in{opacity:0;transform:translateY(8px);transition:opacity .5s var(--ease), transform .5s var(--ease)}
+    .fade-in.is-visible{opacity:1;transform:none}
+
+  </style>
+</head>
+<body>
+ 
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Oakbridge — Private Acquisitions</title>
+<style>
+  :root{
+    --nav-height:72px;
+    --nav-bg: rgba(8,18,31,0.35);
+    --accent: #b58f15;
+    --accent-2: #e6b21a;
+    --panel-w:320px;
+    --focus: 0 0 0 3px rgba(181,143,21,0.18);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  /* HERO + header */
+  .hero{
+    position:relative;
+    min-height:760px;
+    display:flex;
+    align-items:flex-start;
+    color:white;
+    padding:56px 0 40px;
+    overflow:hidden;
+  }
+
+  header{
+    position:absolute;
+    top:0;
+    left:0;
+    right:0;
+    z-index:60;
+    height:var(--nav-height);
+    background:linear-gradient(180deg,var(--nav-bg),rgba(8,18,31,0.06));
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(255,255,255,0.02);
+    display:flex;
+    align-items:center;
+    transition: all 220ms ease;
+  }
+  header.is-fixed{
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    background:linear-gradient(180deg, rgba(8,18,31,0.92), rgba(8,18,31,0.92));
+    border-bottom:1px solid rgba(255,255,255,0.04);
+    box-shadow: 0 6px 18px rgba(5,10,18,0.45);
+    backdrop-filter: blur(8px);
+  }
+/* container styles (you already have these) */
+.wrap{
+  width:100%;
+  max-width:1180px;
+  margin:0 auto;
+  padding:0 20px;
+}
+.nav-inner{
+  height:var(--nav-height);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+}
+
+/* brand + logo */
+.brand{ display:flex; gap:16px; align-items:center; }
+.brand .logo img{
+  display: block;
+  height: 150px;   /* increase this number to make the logo bigger */
+  width: auto;    /* keeps the aspect ratio */
+  object-fit: contain;
+}
+  nav{display:flex;align-items:center;gap:18px}
+  nav ul{
+    display:flex;
+    gap:22px;
+    align-items:center;
+    margin:0;
+    padding:0;
+    list-style:none;
+    justify-content:flex-start; /* changed: ensure links start from left */
+  }
+  nav a{color:#e7eef9;padding:6px 8px;border-radius:6px;font-weight:600;text-decoration:none}
+  .cta{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#071426;padding:10px 18px;border-radius:8px;font-weight:800;text-decoration:none}
+
+  /* Hamburger (hidden on desktop by default) */
+  .hamburger {
+    display: none;                /* default hidden; shown by media query below */
+    background: transparent;
+    border: 0;
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .hamburger svg { display: block; }
+
+  /* place elements so hamburger sits to the right */
+  .nav-inner > .brand { order: 1; }
+  .nav-inner > nav { order: 2; }
+  .nav-inner > .actions { order: 3; display:flex; gap:12px; align-items:center; }
+  .nav-inner > .hamburger { order: 4; }
+
+  /* Off-canvas menu (hidden via transform/overlay) */
+  .menu-overlay {
+    position:fixed;
+    inset:0;
+    background:rgba(3,6,10,0.45);
+    opacity:0;
+    pointer-events:none;
+    transition: opacity 220ms ease;
+    z-index:110;
+    display:none;
+  }
+  .menu-overlay.is-visible {
+    display:block;
+    opacity:1;
+    pointer-events:auto;
+  }
+
+  .mobile-menu {
+    position:fixed;
+    top:0;
+    right:0;
+    width:var(--panel-w);
+    height:100vh;
+    transform: translateX(100%); /* hidden off-screen */
+    background: linear-gradient(180deg, rgba(6,10,16,0.98), rgba(10,18,28,0.98));
+    backdrop-filter: blur(8px);
+    box-shadow: -10px 0 30px rgba(2,6,12,0.6);
+    z-index:120;
+    transition: transform 300ms cubic-bezier(.2,.9,.2,1);
+    display:flex;
+    flex-direction:column;
+    padding:20px;
+    gap:18px;
+    pointer-events:auto;
+  }
+  .mobile-menu.is-open { transform: translateX(0); }
+
+  .mobile-menu .menu-top { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .menu-close { background:transparent; border:0; color:#e9f3ff; padding:8px; cursor:pointer; border-radius:8px; font-size:22px; }
+  .mobile-menu nav ul {
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    padding:12px 6px 18px;
+    margin:0;
+    align-items:flex-start; /* changed: left-align items within column */
+  }
+  .mobile-menu nav ul li {
+    width:100%; /* changed: let each list item take full width for consistent left alignment */
+  }
+  .mobile-menu nav a {
+    display:block; /* changed: full-width clickable area */
+    width:100%;    /* changed */
+    padding:10px 12px;
+    border-radius:8px;
+    color:#e9f3ff;
+    text-decoration:none;
+    font-weight:700;
+    text-align:left; /* changed: ensure text sits on the left */
+  }
+  .mobile-cta { margin-top:auto; display:block; text-align:center; padding:12px 14px; border-radius:10px; background: linear-gradient(90deg,var(--accent),var(--accent-2)); color:#071426; font-weight:800; text-decoration:none; }
+
+  /* HERO media + content */
+  .hero-media{position:absolute;inset:0;z-index:0;overflow:hidden}
+  .hero-media img{width:110%;height:100%;object-fit:cover;object-position:center;transform:scale(1.06);filter:contrast(.92) saturate(.9);opacity:1}
+  .hero-sheen{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,18,33,0.55),rgba(7,18,33,0.65));mix-blend-mode:multiply}
+
+  .hero-content{position:relative;z-index:2;padding:28px 0;padding-top: calc(var(--nav-height) + 20px);width:100%}
+  .kicker{display:inline-block;padding:8px 14px;border-radius:22px;border:1px solid rgba(255,255,255,0.12);letter-spacing:2px;font-size:12px;color:rgba(255,255,255,0.9);background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);}
+  h1.h1{font-family:Merriweather,serif;font-weight:900;font-size:72px;margin:18px 0 10px;line-height:0.98;text-shadow:0 6px 30px rgba(7,12,25,0.25)}
+  h1 .accent{color:var(--accent);padding:0 6px;border-radius:4px}
+  .lead{max-width:840px;color:rgba(235,243,255,0.92);font-size:18px}
+  .hero-actions{display:flex;gap:14px;margin-top:26px;align-items:center}
+  .btn-ghost{border:1px solid rgba(255,255,255,0.14);padding:12px 16px;border-radius:10px;background:transparent;color:#e9f2ff;font-weight:700}
+  .hero-accent{position:absolute;right:6%;bottom:10%;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle at 20% 20%, rgba(207,161,27,0.16), rgba(181,143,21,0.04));filter:blur(36px);z-index:1}
+
+  /* Breakpoints: show hamburger and hide inline nav on smaller screens */
+  @media (max-width:900px){
+    .hamburger{ display:inline-flex; align-items:center; justify-content:center; }
+    nav > ul { display:none; }    /* hide desktop nav */
+    .cta { display:none; }        /* desktop CTA hidden; CTA is inside mobile menu */
+    /* push hamburger to the absolute right of the flex row on mobile */
+    .nav-inner > .hamburger { margin-left: auto; }
+  }
+
+  /* Smaller phones */
+  @media (max-width:420px){
+    :root { --nav-height:64px; --panel-w:86vw; }
+    .wrap { padding:0 14px; }
+    header, .nav-inner { height:var(--nav-height); }
+    .hero { min-height:380px; padding:20px 0 28px; align-items:flex-start; }
+    .hero-content { padding-top: calc(var(--nav-height) + 10px); }
+    h1.h1 { font-size:28px; line-height:1.06; margin:10px 0; }
+    .lead { font-size:14px; max-width:100%; color:rgba(235,243,255,0.95); }
+    .hero-actions { flex-direction:column; align-items:stretch; gap:10px; }
+    .cta, .btn-ghost { width:100%; text-align:center; padding:12px; }
+    .hero-media img { transform:scale(1.18); object-position:center 30%; }
+    .hero-accent { display:none; }
+  }
+
+  body.has-fixed-header { padding-top: calc(var(--nav-height)); }
+  body.menu-open { overflow: hidden; }
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  /* Breakpoints: show hamburger and hide inline nav on smaller screens */
+ 
+  /* Smaller phones */
+  @media (max-width:420px){
+    :root { --nav-height:64px; --panel-w:86vw; }
+    .wrap { padding:0 14px; }
+    header { height:var(--nav-height); }
+    .hero { min-height:380px; padding:20px 0 28px; align-items:flex-start; }
+    .hero-content { padding-top: calc(var(--nav-height) + 10px); }
+    h1.h1 { font-size:28px; line-height:1.06; margin:10px 0; }
+    .lead { font-size:14px; max-width:100%; color:rgba(235,243,255,0.95); }
+    .hero-actions { flex-direction:column; align-items:stretch; gap:10px; }
+    .cta, .btn-ghost { width:100%; text-align:center; padding:12px; }
+    .hero-media img { transform:scale(1.18); object-position:center 30%; }
+    .hero-accent { display:none; }
+  }
+
+  body.has-fixed-header { padding-top: calc(var(--nav-height)); }
+ 
+  
+  /* Small screens */
+  @media (max-width:900px){
+ 
+    h1.h1{font-size:40px}
+    .hero{min-height:520px}
+  }
+  /* ------------------------- PHONE: small phones (<=420px) ------------------------- */
+@media (max-width:420px) {
+  :root { --nav-height:64px; }
+
+  .wrap { padding:0 14px; }
+
+  header, .nav-inner { height:var(--nav-height); }
+ 
+  .hero { min-height:380px; padding:20px 0 28px; align-items:flex-start; }
+  .hero-content { padding-top: calc(var(--nav-height) + 10px); }
+
+  h1.h1 { font-size:28px; line-height:1.06; margin:10px 0; }
+  .lead { font-size:14px; max-width:100%; color:rgba(235,243,255,0.95); }
+
+  .hero-actions { flex-direction:column; align-items:stretch; gap:10px; }
+  .cta, .btn-ghost { width:100%; text-align:center; padding:12px; }
+
+  .hero-media img { transform:scale(1.18); object-position:center 30%; }
+  .hero-accent { display:none; }
+
+  /* Layout collapse */
+  .grid-2, .two-col, .grid-3, .founders-grid, .contact-grid { grid-template-columns:1fr !important; gap:18px; }
+  .prop-card, .aside-card, .criteria-item { padding:14px; border-radius:10px; }
+
+  /* Testimonials carousel: fewer wide cards */
+  .ts-card { flex:0 0 86%; min-width:86%; }
+  .carousel-track { padding-bottom:12px; -webkit-overflow-scrolling:touch; }
+
+  /* Footer adjustments */
+  .obf-footer-2026 .obf-container { grid-template-columns: 1fr !important; }
+}
+
+/* ------------------------- PHONE: typical phones / phablets (<=640px) ------------------------- */
+@media (max-width:640px) and (min-width:421px) {
+  :root { --nav-height:72px; }
+  .wrap { padding:0 16px; }
+
+  .hero { min-height:460px; padding:26px 0 32px; }
+  .hero-content { padding-top: calc(var(--nav-height) + 14px); }
+
+  h1.h1 { font-size:38px; }
+  .lead { font-size:15px; max-width:95%; }
+
+  .hero-media img { transform:scale(1.14); }
+  .hero-accent { display:none; }
+
+  .grid-2, .grid-3, .two-col, .contact-grid, .founders-grid { grid-template-columns:1fr; }
+  .ts-card { flex:0 0 82%; min-width:82%; }
+
+  .nav-inner { gap:12px; }
+  .brand .logo { font-size:16px; }
+}
+
+/* ------------------------- iPad / tablet (covers iPad portrait & landscape) ------------------------- */
+@media (min-width:641px) and (max-width:1024px) {
+  :root { --nav-height:76px; }
+
+  .wrap { padding:0 22px; max-width:1040px; }
+
+
+  .hero { min-height:620px; padding:36px 0 32px; align-items:flex-start; }
+  .hero-content { padding-top: calc(var(--nav-height) + 18px); }
+
+  /* headline sizing for tablets */
+  h1.h1 { font-size:54px; line-height:1.02; }
+  .lead { font-size:17px; max-width:760px; }
+
+  .hero-media img { transform:scale(1.08); object-position:center; }
+  .hero-accent { display:block; width:320px; height:320px; right:6%; bottom:8%; filter:blur(30px); }
+
+  /* two-column layouts restored */
+  .grid-2 { grid-template-columns:1fr 380px; gap:28px; }
+  .two-col { grid-template-columns:1fr 420px; gap:32px; }
+  .founders-grid { grid-template-columns:1fr 1fr; gap:18px; }
+  .contact-grid { grid-template-columns:1fr 360px; }
+
+  /* testimonials */
+  .ts-card { flex:0 0 340px; min-width:340px; }
+  .carousel-track { gap:18px; }
+
+  /* touch target improvements */
+  .cta, .btn-ghost, .submit { padding:12px 18px; border-radius:10px; }
+
+  /* Slightly bigger footer columns */
+  .obf-footer-2026 .obf-container { grid-template-columns: 1fr 360px 320px; }
+}
+
+/* ------------------------- Optional: pointer coarse ------------------------- */
+@media (pointer:coarse) {
+  .ts-card:hover { transform:none; } /* disable hover lift on touch */
+  .prop-card, .aside-card { transition:none; }
+}
+
+/* Extra helper: ensure page body has a little top padding when header is fixed so content doesn't jump */
+/* This will be toggled dynamically via JS (we add/remove .has-fixed-header on body). */
+body.has-fixed-header {
+  padding-top: calc(var(--nav-height));
+}
+/* tablet only: portrait -> landscape tablets (641px up to 1024px) */
+@media (min-width: 641px) and (max-width: 1024px) {
+  /* keep two columns and vertically center the right callout */
+  #testimonials div[style*="grid-template-columns:1fr 1fr"] {
+    align-items: center;
+  }
+  #testimonials div[style*="grid-template-columns:1fr 1fr"] > div:nth-child(2) {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    box-sizing: border-box;
+  }
+  /* keep FAQ column top-aligned for readability */
+  #testimonials div[style*="grid-template-columns:1fr 1fr"] > div:nth-child(1) {
+    align-self: start;
+  }
+}
+
+/* mobile (<=640px) — unchanged */
+@media (max-width:640px) {
+  #testimonials div[style*="grid-template-columns:1fr 1fr"] {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+    align-items: stretch;
+  }
+  #testimonials div[style*="grid-template-columns:1fr 1fr"] > div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+  }
+  #testimonials div[style*="grid-template-columns:1fr 1fr"] > div:nth-child(2) a {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+@media (max-width:420px) {
+  #testimonials div[style*="grid-template-columns:1fr 1fr"] {
+    gap: 10px !important;
+  }
+  #testimonials div[style*="grid-template-columns:1fr 1fr"] > div {
+    padding: 6px 0;
+  }
+}.hero-actions{
+  display:flex;
+  gap:18px;
+  margin-top:34px;
+  align-items:center
+}
+
+.btn-ghost{
+  display:inline-block;
+  padding:16px 28px;
+  font-size:16px;
+  font-weight:700;
+  border-radius:12px;
+
+  color:#0b0f1a;
+  background:linear-gradient(135deg,#cfa11b,#e0b72e);
+  border:none;
+
+  box-shadow:0 10px 30px rgba(207,161,27,0.35);
+  transition:all .25s ease;
+}
+
+.btn-ghost:hover{
+  transform:translateY(-3px);
+  box-shadow:0 16px 40px rgba(207,161,27,0.45);
+  background:linear-gradient(135deg,#e0b72e,#cfa11b);
+}
+
+.btn-ghost:active{
+  transform:translateY(0);
+  box-shadow:0 6px 18px rgba(207,161,27,0.35);
+}
+  
+</style>
+
+</head>
+<body>
+
+  <main>
+    <!-- HERO -->
+    <section id="home" class="hero" aria-labelledby="site-title">
+      <!-- HEADER -->
+      <header id="site-header" aria-label="Primary header">
+      <div class="wrap nav-inner" style="display:flex;align-items:center;justify-content:space-between">
+  <div class="brand">
+    <div class="logo">
+      <img
+        src="images/ChatGPT_Image_Mar_10__2026__10_57_54_AM-removebg-preview.png"
+        srcset="images/ChatGPT_Image_Mar_10__2026__10_57_54_AM-removebg-preview.png"
+        alt="Oakbridge"
+        decoding="async"
+        loading="lazy"
+      />
+    </div>
+  </div>
+
+          <!-- JS-driven hamburger (no inline display:none anymore) -->
+          <button id="mobile-toggle" class="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="#e9eef9" stroke-width="1.4" stroke-linecap="round"></path></svg>
+          </button>
+
+          <nav aria-label="Primary navigation">
+            <ul>
+              <li><a href="#home">Home</a></li>
+              <li><a href="#why">Why Partner With Us</a></li>
+                <li><a href="#criteria">Our Criteria</a></li>
+              <li><a href="team.html">Meet our Founders</a></li>
+            
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </nav>
+
+          <div class="actions" style="display:flex;gap:12px;align-items:center">
+            <a class="cta" href="#contact">Get In Touch</a>
+          </div>
+        </div>
+      </header>
+
+      <!-- Off-canvas overlay & menu -->
+      <div id="menu-overlay" class="menu-overlay" aria-hidden="true" tabindex="-1"></div>
+
+      <aside id="mobile-menu" class="mobile-menu" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="mobile-menu-title">
+        <div class="menu-top">
+          <div class="brand" style="display:flex;gap:12px;align-items:center">
+            <div class="logo">OAKBRIDGE</div>
+          </div>
+          <button id="menu-close" class="menu-close" aria-label="Close menu">&times;</button>
+        </div>
+
+        <nav aria-label="Mobile navigation">
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#why">Why Partner With Us</a></li>
+              <li><a href="#criteria">Our Criteria</a></li>
+            <li><a href="team.html">Meet our Founders</a></li>
+          
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <a class="mobile-cta" href="#contact">Get In Touch</a>
+      </aside>
+
+      <div class="hero-media" aria-hidden="true">
+        <img src="images/Grow revenue & followers with reliable freight partnerships.jfif" alt="Oakbridge — office and team" />
+        <div class="hero-sheen"></div>
+      </div>
+
+      <div class="wrap hero-content">
+      
+        <h1 id="site-title" class="h1">Acquiring and Growing <span class="accent">Established</span><br/>UK Small Businesses</h1>
+        <p class="lead">Oakbridge Investment Holdings is an operator-led acquisitions company. We partner with business owners who are ready to transition, to preserve their legacy, and we take a hands-on role from day one.</p>
+
+        <div class="hero-actions">
+         
+        <a class="btn-ghost" href="#contact">Start the Conversation →</a>
+        </div>
+
+        <div class="hero-accent" aria-hidden="true"></div>
+      </div>
+    </section>
+
+
+  </main>
+
+  <script>
+  (function(){
+    const header = document.getElementById('site-header');
+    const body = document.body;
+
+    // menu elements
+    const mobileToggle = document.getElementById('mobile-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuOverlay = document.getElementById('menu-overlay');
+    const menuClose = document.getElementById('menu-close');
+
+    const focusableSelector = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    let lastFocusedBeforeOpen = null;
+
+    const getHeaderHeight = () => {
+      return header ? header.getBoundingClientRect().height : parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-height')) || 72;
+    };
+
+    // header fixed toggle
+    const onScroll = () => {
+      const scrollY = window.scrollY || window.pageYOffset;
+      if (scrollY > 8) {
+        if (!header.classList.contains('is-fixed')) {
+          header.classList.add('is-fixed');
+          document.body.classList.add('has-fixed-header');
+        }
+      } else {
+        if (header.classList.contains('is-fixed')) {
+          header.classList.remove('is-fixed');
+          document.body.classList.remove('has-fixed-header');
+        }
+      }
+    };
+
+    // open/close menu
+    const trapFocus = (evt) => {
+      if (!mobileMenu.classList.contains('is-open')) return;
+      if (mobileMenu.contains(evt.target)) return;
+      const first = mobileMenu.querySelector(focusableSelector);
+      if (first) first.focus();
+      evt.stopPropagation();
+    };
+
+    const onKeyDown = (evt) => {
+      if (evt.key === 'Escape') closeMenu();
+      if (evt.key === 'Tab') {
+        const focusables = Array.from(mobileMenu.querySelectorAll(focusableSelector)).filter(el => el.offsetParent !== null);
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (!evt.shiftKey && document.activeElement === last) {
+          evt.preventDefault();
+          first.focus();
+        } else if (evt.shiftKey && document.activeElement === first) {
+          evt.preventDefault();
+          last.focus();
+        }
+      }
+    };
+
+    const openMenu = () => {
+      lastFocusedBeforeOpen = document.activeElement;
+      mobileMenu.classList.add('is-open');
+      mobileMenu.setAttribute('aria-hidden', 'false');
+      menuOverlay.classList.add('is-visible');
+      menuOverlay.setAttribute('aria-hidden', 'false');
+      if (mobileToggle) mobileToggle.setAttribute('aria-expanded', 'true');
+      body.classList.add('menu-open');
+      const first = mobileMenu.querySelector(focusableSelector);
+      if (first) first.focus();
+      document.addEventListener('focus', trapFocus, true);
+      document.addEventListener('keydown', onKeyDown);
+    };
+
+    const closeMenu = () => {
+      mobileMenu.classList.remove('is-open');
+      mobileMenu.setAttribute('aria-hidden', 'true');
+      menuOverlay.classList.remove('is-visible');
+      menuOverlay.setAttribute('aria-hidden', 'true');
+      if (mobileToggle) mobileToggle.setAttribute('aria-expanded', 'false');
+      body.classList.remove('menu-open');
+      document.removeEventListener('focus', trapFocus, true);
+      document.removeEventListener('keydown', onKeyDown);
+      if (lastFocusedBeforeOpen && typeof lastFocusedBeforeOpen.focus === 'function') lastFocusedBeforeOpen.focus();
+      else if (mobileToggle) mobileToggle.focus();
+    };
+
+    // click handlers
+    if (mobileToggle) {
+      mobileToggle.addEventListener('click', () => {
+        const expanded = mobileToggle.getAttribute('aria-expanded') === 'true';
+        if (expanded) closeMenu(); else openMenu();
+      });
+    }
+    if (menuClose) menuClose.addEventListener('click', closeMenu);
+    if (menuOverlay) menuOverlay.addEventListener('click', closeMenu);
+
+    // anchor behavior: offset scroll + close menu if open
+    const scrollToWithOffset = (targetEl) => {
+      if (!targetEl) return;
+      const headerHeight = getHeaderHeight();
+      const rect = targetEl.getBoundingClientRect();
+      const absoluteTop = rect.top + window.pageYOffset;
+      const scrollTo = Math.max(absoluteTop - headerHeight + 1, 0);
+      window.scrollTo({ top: scrollTo, behavior: 'smooth' });
+    };
+
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const href = a.getAttribute('href');
+        if (!href || !href.startsWith('#')) return;
+        const id = href.slice(1);
+        const target = document.getElementById(id);
+        if (!target) return;
+        e.preventDefault();
+        if (mobileMenu.classList.contains('is-open')) closeMenu();
+        scrollToWithOffset(target);
+        history.replaceState(null, '', '#' + id);
+      });
+    });
+
+    // hero action buttons (if any)
+    document.querySelectorAll('.hero-actions a, button[data-target]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const targetId = btn.getAttribute('href') ? btn.getAttribute('href').replace('#','') : btn.dataset.target;
+        if (targetId) {
+          const target = document.getElementById(targetId);
+          if (target) {
+            e.preventDefault();
+            if (mobileMenu.classList.contains('is-open')) closeMenu();
+            scrollToWithOffset(target);
+            history.replaceState(null, '', '#' + targetId);
+          }
+        }
+      });
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 900 && mobileMenu.classList.contains('is-open')) closeMenu();
+    });
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('load', () => {
+      onScroll();
+      // ensure menu hidden on load
+      closeMenu();
+    });
+  })();
+  </script>
+</body>
+</html>
+ <!-- ====== PROPOSITION SECTION (ICON ABOVE EACH HEADER — ONLY THIS SECTION) ====== -->
+<!-- Material Icons (font) used for clean icons (no SVG) -->
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+<section id="why" class="fade-in" aria-labelledby="why-heading" style="padding:84px 0;">
+  <div class="wrap" style="max-width:1200px;margin:0 auto;padding:0 28px;">
+
+    <!-- Section header (keeps the exact visual style used for "Why Partner With Us") -->
+    <div class="section-header center" style="display:flex;align-items:center;flex-direction:column;gap:12px;">
+      <div class="eyebrow" style="color:var(--muted);letter-spacing:2px;font-size:12px;margin-bottom:0;">OUR PROPOSITION</div>
+
+      <h2 id="why-heading" class="section-title" style="font-family:'Merriweather',serif;font-weight:800;font-size:36px;margin:6px 0 8px;color:#081426;">
+        Why Partner With Us
+      </h2>
+
+      <p class="section-sub" style="max-width:760px;color:var(--muted);font-size:15px;margin:0;">
+        We are not a fund, not a strategic acquirer, and not a passive investor. Oakbridge is a boutique investment firm of operators and entrepreneurs that acquires and operates founder-led businesses. Our focus is on preserving what founders have built while investing for long-term sustainable growth.
+      </p>
+    </div>
+
+    <div style="height:28px"></div>
+
+    <!-- Cards: icon above header, then header, then the write-up -->
+    <div class="grid-3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;">
+
+      <!-- Card 1 -->
+      <article class="prop-card" style="background:linear-gradient(180deg,#ffffff,#fbf9f6);padding:28px;border-radius:14px;box-shadow:var(--shadow);min-height:180px;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:flex-start;">
+        <div class="prop-ico" aria-hidden="true" style="width:72px;height:72px;border-radius:14px;background:linear-gradient(135deg,#cfa11b,#b58f15);display:flex;align-items:center;justify-content:center;font-size:24px;color:#071426;box-shadow:0 8px 24px rgba(11,18,24,0.06);margin-bottom:14px;">
+          <span class="material-icons" style="font-size:28px;line-height:1;">support_agent</span>
+        </div>
+
+        <h3 style="margin:0 0 10px;font-family:'Merriweather',serif;font-weight:800;font-size:20px;color:#081426;">ACTIVE INVOLVEMENT</h3>
+        <p style="margin:0;color:var(--muted);font-size:14px;max-width:36ch;">We roll up our sleeves — committing time, capital and attention to run and grow your business alongside your team.</p>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="prop-card" style="background:linear-gradient(180deg,#ffffff,#fbf9f6);padding:28px;border-radius:14px;box-shadow:var(--shadow);min-height:180px;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:flex-start;">
+        <div class="prop-ico" aria-hidden="true" style="width:72px;height:72px;border-radius:14px;background:linear-gradient(135deg,#cfa11b,#b58f15);display:flex;align-items:center;justify-content:center;font-size:24px;color:#071426;box-shadow:0 8px 24px rgba(11,18,24,0.06);margin-bottom:14px;">
+          <span class="material-icons" style="font-size:28px;line-height:1;">flash_on</span>
+        </div>
+
+        <h3 style="margin:0 0 10px;font-family:'Merriweather',serif;font-weight:800;font-size:20px;color:#081426;">EFFICIENT PROCESS</h3>
+        <p style="margin:0;color:var(--muted);font-size:14px;max-width:36ch;">Thorough but focused due diligence and ready funding make our transaction process fast, simple and professional.</p>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="prop-card" style="background:linear-gradient(180deg,#ffffff,#fbf9f6);padding:28px;border-radius:14px;box-shadow:var(--shadow);min-height:180px;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:flex-start;">
+        <div class="prop-ico" aria-hidden="true" style="width:72px;height:72px;border-radius:14px;background:linear-gradient(135deg,#cfa11b,#b58f15);display:flex;align-items:center;justify-content:center;font-size:24px;color:#071426;box-shadow:0 8px 24px rgba(11,18,24,0.06);margin-bottom:14px;">
+          <span class="material-icons" style="font-size:28px;line-height:1;">emoji_events</span>
+        </div>
+
+        <h3 style="margin:0 0 10px;font-family:'Merriweather',serif;font-weight:800;font-size:20px;color:#081426;">ALIGNED INCENTIVES</h3>
+        <p style="margin:0;color:var(--muted);font-size:14px;max-width:36ch;">We buy to operate and grow long-term — invested in staff, customers and the reputation You’ve built.</p>
+      </article>
+
+    </div>
+
+  </div>
+
+  <style>
+    /* Scoped tweaks for #why */
+    #why .prop-card { transition: transform .28s var(--ease), box-shadow .28s var(--ease); }
+    #why .prop-card:hover { transform: translateY(-6px); box-shadow: 0 18px 44px rgba(11,18,24,0.08); }
+    #why .prop-ico { flex-shrink:0; }
+
+    /* Keep layout responsive */
+    @media (max-width:880px) {
+      #why .grid-3 { grid-template-columns: 1fr; }
+      #why .prop-card { min-height: auto; padding:22px; }
+      #why .prop-ico { width:60px;height:60px;border-radius:12px;margin-bottom:12px; }
+      #why h3 { font-size:18px; }
+    }
+    @media only screen and (width: 430px) and (orientation: portrait) and (resolution: 3dppx) {
+  /* Grid: single column and force children to stretch to equal height */
+  .grid-3 {
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
+    align-items: stretch !important; /* ensure grid items stretch to same height */
+    align-content: start !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Cards: stretch to fill grid cell, consistent box-sizing & padding */
+  .prop-card {
+    padding: 20px !important;
+    box-sizing: border-box !important;
+    min-height: 0 !important;        /* let content determine height */
+    height: 100% !important;         /* stretch to match siblings */
+    align-self: stretch !important;  /* critical for equal-height borders */
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    text-align: center !important;
+    touch-action: manipulation !important;
+  }
+
+  /* Icon: keep centered but prevent it forcing different card widths */
+  .prop-ico {
+    width: 60px !important;
+    height: 60px !important;
+    font-size: 22px !important;
+    margin: 0 auto 14px !important;
+    box-sizing: border-box !important;
+    flex: 0 0 auto !important;
+  }
+
+  /* Make sure headings and copy flow naturally and don't change card height */
+  .prop-card h3,
+  .prop-card p {
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Section spacing + safe-area */
+  #why {
+    padding: calc(40px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom)) !important;
+  }
+
+  .section-title {
+    font-size: 28px !important;
+    line-height: 1.12 !important;
+  }
+
+  .section-sub {
+    font-size: 14px !important;
+  }
+}
+  </style>
+</section>
+<!-- ====== CRITERIA SECTION (LEFT-ALIGNED WRITEUP + IMAGE ON RIGHT + STATIC GRID BELOW) ====== -->
+<!-- Material Icons (font) used for clean icons — not SVG -->
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+<section id="criteria" class="fade-in" aria-labelledby="criteria-heading" style="padding:40px 18px;">
+  <div class="wrap" style="max-width:1150px;margin:0 auto;">
+
+    <!-- Two-column hero row: write-up (left) + image (right) -->
+    <div style="display:flex;gap:28px;align-items:center;flex-wrap:wrap;">
+      <!-- Left: write-up -->
+      <div style="flex:1 1 440px;min-width:320px;text-align:left;">
+        <div class="eyebrow" style="font-size:13px;font-weight:700;letter-spacing:0.06em;color:#6b7280;margin-bottom:8px;">
+          ACQUISITION CRITERIA
+        </div>
+
+        <h2 id="criteria-heading" class="section-title" style="margin:0 0 10px;font-size:32px;line-height:1.06;color:#0e1630;font-weight:800;">
+          What We're Looking For
+        </h2>
+
+        <p class="section-sub" style="margin:0 0 14px;color:#55606a;max-width:68ch;">
+       Our ideal acquisition is a profitable, established business with a strong value proposition for its customers, a reliable team, and clear commercial potential. We partner with owners who are considering a transition and are looking for a responsible operator to continue building on the foundation they have created while preserving the legacy of the business.
+        </p>
+
+        <p style="margin:0 0 16px;color:#79848f;max-width:68ch;">
+      This often arises when an owner is preparing for retirement, shifting focus to new priorities, or simply feels the time is right to pass the baton. We work best with founders who take pride in what they have built and want to see the business continue to grow under committed long-term stewardship.
+        </p>
+
+        <div style="margin-top:6px;">
+          <a class="cta" href="#contact">Discuss your business with us →</a>
+        </div>
+      </div>
+
+      <!-- Right: image (subject should face left toward the write-up) -->
+      <div style="flex:0 0 420px;min-width:260px;display:flex;align-items:center;justify-content:center;">
+        <img
+          src="images/aside.jfif"
+          alt="Person facing left toward the text"
+          class="criteria-hero-img"
+          style="width:100%;height:100%;max-width:420px;object-fit:cover;border-radius:12px;box-shadow:0 10px 30px rgba(11,18,24,0.08);"
+          data-flip="false"
+        />
+      </div>
+    </div>
+
+    <!-- Static grid (no scrolling) positioned beneath the write-up + image row -->
+    <div style="margin-top:30px;">
+      <div class="scroll-title" style="font-size:14px;font-weight:700;color:#0e1630;margin-bottom:12px;text-align:left;">
+        Key criteria
+      </div>
+
+      <div class="criteria-grid" aria-hidden="false" style="display:grid;gap:14px;">
+        <!-- Grid items (will be controlled by CSS below for columns) -->
+
+        <div class="criteria-item" style="display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:10px;background:linear-gradient(180deg,#ffffff,#faf7f3);box-shadow:0 6px 18px rgba(11,18,24,0.04);">
+          <div class="criteria-badge" style="width:64px;height:64px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#d4af37,#b8860b);color:#081424;font-weight:700;font-size:22px;">
+            <span class="material-icons" style="font-size:28px;line-height:1;color:#081424;">check</span>
+          </div>
+          <div>
+            <h4 style="margin:0;font-weight:700;color:#0e1630;font-size:16px;">Historically profitable</h4>
+            <p style="margin:6px 0 0;color:#6b7280;font-size:14px;">Proven track record of growth and sustained profitability.</p>
+          </div>
+        </div>
+
+        <div class="criteria-item" style="display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:10px;background:linear-gradient(180deg,#ffffff,#faf7f3);box-shadow:0 6px 18px rgba(11,18,24,0.04);">
+          <div class="criteria-badge" style="width:64px;height:64px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#d4af37,#b8860b);color:#081424;font-weight:700;font-size:22px;">
+            <span class="material-icons" style="font-size:28px;line-height:1;color:#081424;">business</span>
+          </div>
+          <div>
+            <h4 style="margin:0;font-weight:700;color:#0e1630;font-size:16px;">B2B or B2C operations</h4>
+            <p style="margin:6px 0 0;color:#6b7280;font-size:14px;">Services, distribution, or manufacturing — operator-led businesses preferred.</p>
+          </div>
+        </div>
+
+        <div class="criteria-item" style="display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:10px;background:linear-gradient(180deg,#ffffff,#faf7f3);box-shadow:0 6px 18px rgba(11,18,24,0.04);">
+          <div class="criteria-badge" style="width:64px;height:64px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#d4af37,#b8860b);color:#081424;font-weight:700;font-size:22px;">
+            <span class="material-icons" style="font-size:28px;line-height:1;color:#081424;">autorenew</span>
+          </div>
+          <div>
+            <h4 style="margin:0;font-weight:700;color:#0e1630;font-size:16px;">Recurring or repeat revenue</h4>
+            <p style="margin:6px 0 0;color:#6b7280;font-size:14px;">Subscription, maintenance, or repeat-sales models are ideal.</p>
+          </div>
+        </div>
+
+        <div class="criteria-item" style="display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:10px;background:linear-gradient(180deg,#ffffff,#faf7f3);box-shadow:0 6px 18px rgba(11,18,24,0.04);">
+          <div class="criteria-badge" style="width:64px;height:64px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#d4af37,#b8860b);color:#081424;font-weight:700;font-size:22px;">
+            <span class="material-icons" style="font-size:28px;line-height:1;color:#081424;">people</span>
+          </div>
+          <div>
+            <h4 style="margin:0;font-weight:700;color:#0e1630;font-size:16px;">Strong customer relationships</h4>
+            <p style="margin:6px 0 0;color:#6b7280;font-size:14px;">Reliable, trust-based customer relationships and retention.</p>
+          </div>
+        </div>
+
+        <div class="criteria-item" style="display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:10px;background:linear-gradient(180deg,#ffffff,#faf7f3);box-shadow:0 6px 18px rgba(11,18,24,0.04);">
+          <div class="criteria-badge" style="width:64px;height:64px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#d4af37,#b8860b);color:#081424;font-weight:700;font-size:22px;">
+            <span style="font-weight:800;font-size:18px;color:#081424;">£</span>
+          </div>
+          <div>
+            <h4 style="margin:0;font-weight:700;color:#0e1630;font-size:16px;">£1M+ EBITDA / net income</h4>
+            <p style="margin:6px 0 0;color:#6b7280;font-size:14px;">Targeting solid, profitable businesses with room to scale.</p>
+          </div>
+        </div>
+
+        <div class="criteria-item" style="display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:10px;background:linear-gradient(180deg,#ffffff,#faf7f3);box-shadow:0 6px 18px rgba(11,18,24,0.04);">
+          <div class="criteria-badge" style="width:64px;height:64px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#d4af37,#b8860b);color:#081424;font-weight:700;font-size:22px;">
+            <span style="font-weight:800;font-size:18px;color:#081424;">£</span>
+          </div>
+          <div>
+            <h4 style="margin:0;font-weight:700;color:#0e1630;font-size:16px;">£5M+ in revenues</h4>
+            <p style="margin:6px 0 0;color:#6b7280;font-size:14px;">Established revenue base demonstrating market traction.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Image flip helper only (no carousel) -->
+  <script>
+    (function () {
+      const img = document.querySelector('#criteria .criteria-hero-img');
+      if (img && img.dataset.flip === 'true') {
+        img.style.transform = 'scaleX(-1)';
+      }
+    })();
+  </script>
+
+  <style>
+    /* Layout: choose the most professional grid: 3 columns desktop, 2 tablet, 1 mobile */
+    #criteria .criteria-grid { grid-template-columns: repeat(3, 1fr); }
+    #criteria .criteria-item h4 { margin:0; }
+    #criteria .criteria-item p { margin:6px 0 0; color: #6b7280; font-size:14px; }
+
+    /* Slight hover lift for cards */
+    #criteria .criteria-item { transition: transform .24s ease, box-shadow .24s ease; }
+    #criteria .criteria-item:hover { transform: translateY(-6px); box-shadow:0 18px 44px rgba(11,18,24,0.08); }
+
+    /* Responsive breakpoints */
+    @media (max-width:980px) {
+      #criteria .criteria-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width:640px) {
+      #criteria .criteria-grid { grid-template-columns: 1fr; }
+      #criteria .criteria-badge { width:56px;height:56px;border-radius:10px; }
+      #criteria .criteria-item { padding:14px;border-radius:12px; }
+      #criteria .section-title { font-size:22px; }
+    }
+
+    /* Keep scrollbars hidden where applicable */
+    #criteria .criteria-grid { overflow:visible; }
+
+/* Media query for tablets and below */
+@media (max-width: 900px) {
+  #criteria > .wrap > div:first-child {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .criteria-hero-img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+/* Media query for mobile phones */
+@media (max-width: 480px) {
+  #criteria {
+    padding: 20px 12px;
+  }
+
+  .criteria-hero-img {
+    border-radius: 8px;
+  }
+}
+  </style>
+</section>
+<!-- GOLD-ACCENT FUNDING BANNER -->
+<section id="funding-banner" class="fade-in funding-banner--gold">
+  <div class="wrap funding-banner-inner">
+    <h2 class="funding-title">Funding Partners &amp; Advisors</h2>
+
+    <p class="funding-text">
+      Oakbridge Investment Holdings is backed by a diverse team of seasoned operators, advisors and investors, who have extensive experience in partnering with and growing lower middle market businesses.
+    </p>
+  </div>
+</section>
+
+<style>
+  :root{
+    --gold-1: #b7872f;
+    --gold-2: #f2d391;
+    --bg-warm: #fffaf5;
+    --muted: #495459;
+  }
+
+  /* Banner */
+  .funding-banner--gold{
+    position:relative;
+    padding:72px 20px;
+    background: linear-gradient(180deg, var(--bg-warm), #ffffff 65%);
+    overflow:visible;
+      margin-top: 60px;
+  }
+
+  /* top gold accent stripe */
+  .funding-banner--gold::before{
+    content:"";
+    position:absolute;
+    left:0;
+    right:0;
+    top:0;
+    height:6px;
+  
+    background: linear-gradient(90deg,);
+    box-shadow: 0 6px 18px rgba(183,135,47,0.08);
+    border-bottom-left-radius:6px;
+    border-bottom-right-radius:6px;
+  }
+
+  .funding-banner-inner{
+    max-width:960px;
+    margin:0 auto;
+    text-align:center;
+  }
+
+  .funding-title{
+    font-family: "Merriweather", Georgia, serif;
+    font-size:32px;
+    margin:0 0 12px;
+    color:#0b2a3d;
+    display:inline-block;
+    position:relative;
+    padding-bottom:10px;
+  }
+
+  /* gold underline under title */
+  .funding-title::after{
+    content:"";
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    bottom:0;
+    height:6px;
+    width:72px;
+    background: linear-gradient(90deg, var(--gold-1), var(--gold-2));
+    border-radius:6px;
+    box-shadow: 0 6px 18px rgba(183,135,47,0.08);
+  }
+
+  .funding-text{
+    margin:0 auto;
+    margin-top:10px;
+    color:var(--muted);
+    font-size:16px;
+    line-height:1.7;
+    max-width:760px;
+  }
+
+  /* subtle card-like lift on larger screens */
+  @media (min-width:900px){
+    .funding-banner-inner{
+      background: rgba(255,255,255,0.85);
+      padding:28px 36px;
+      border-radius:12px;
+      box-shadow: 0 10px 36px rgba(11,42,61,0.04);
+      transform: translateY(6px);
+    }
+  }
+
+  @media (max-width:520px){
+    .funding-title{ font-size:22px; }
+    .funding-title::after{ width:52px; height:5px; bottom:-6px; }
+    .funding-banner--gold{ padding:40px 16px; }
+    .funding-text{ font-size:15px; max-width:100%; }
+  }
+</style>
+</section>
+    <!-- CONTACT -->
+    <section id="contact" class="fade-in">
+      <div class="wrap">
+      
+        <h2 class="section-title">Start a Conversation</h2>
+        <p class="section-sub">Whether you are a business owner, broker, or advisor, we welcome introductions. Tell us about the opportunity and we’ll get back to you to arrange a confidential conversation.</p>
+
+        <div style="height:18px"></div>
+
+        <div class="contact-grid">
+          <div class="form-card">
+            <form id="contact-form" action="#" novalidate aria-label="Contact form">
+              <div class="form-row">
+                <div>
+                  <label for="name">Full name</label>
+                  <input id="name" name="name" type="text" placeholder="Your full name" required />
+                </div>
+                <div>
+                  <label for="company">Company</label>
+                  <input id="company" name="company" type="text" placeholder="Company name" />
+                </div>
+              </div>
+
+              <div style="margin-top:12px">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" placeholder="name@company.com" required />
+              </div>
+
+              <div style="margin-top:12px" class="form-row">
+                <div>
+                  <label for="phone">Phone (optional)</label>
+                  <input id="phone" name="phone" type="text" placeholder="+44 7..." />
+                </div>
+                <div>
+                  <label for="sector">Sector (optional)</label>
+                  <select id="sector" name="sector">
+                    <option value="">Select sector</option>
+                    <option>Manufacturing</option>
+                    <option>Distribution / Trade</option>
+                    <option>Services</option>
+                    <option>Technology</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="margin-top:12px">
+                <label for="message">Tell us about the business / opportunity</label>
+                <textarea id="message" name="message" placeholder="Brief summary — size, sector, reason for sale" required></textarea>
+              </div>
+
+              <div style="margin-top:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+                <label class="file-label" for="attachment">Attach key documents (optional)</label>
+                <input id="attachment" name="attachment" type="file" accept="application/pdf,image/*" style="display:none" />
+                <div class="helper">Max 10MB. We treat submitted information confidentially.</div>
+              </div>
+
+              <div style="margin-top:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+                <button class="submit" type="submit">Send Message</button>
+               
+              </div>
+            </form>
+          </div>
+
+          <aside>
+          <div class="aside-card">
+  <h4>Contact Details</h4>
+  <p class="muted">Oakbridge Investment Holdings<br/>London, United Kingdom</p>
+
+  <div style="height:10px"></div>
+  <div style="font-weight:700">General enquiries</div>
+  <div class="muted">info@oakbridgeih.co.uk</div>
+
+  <div style="height:10px"></div>
+  <div style="font-weight:700">Phone</div>
+  <div class="muted">
+    <a href="tel:+447769380286">+44 7769 380286</a>
+  </div>
+
+          
+          </aside>
+        </div>
+      </div>
+    </section>
+
+  </main><footer class="obf-footer-2026" role="contentinfo" aria-label="Site footer">
+  <style>
+    /* Strongly scoped, unique class names and !important used throughout */
+    :root{
+      --obf-bg:#14283a !important;
+      --obf-muted:#9fb0c6 !important;
+      --obf-muted-2:#7e95a8 !important;
+      --obf-accent:#d3ab1b !important;
+      --obf-divider:rgba(255,255,255,0.03) !important;
+      --obf-max-width:1200px !important;
+    }
+
+    .obf-footer-2026{ width:100% !important; background:var(--obf-bg) !important; color:var(--obf-muted) !important; box-sizing:border-box !important; padding:56px 28px 36px !important; font-family:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial !important; -webkit-font-smoothing:antialiased !important; -moz-osx-font-smoothing:grayscale !important; }
+
+    .obf-footer-2026 .obf-container{ max-width:var(--obf-max-width) !important; margin:0 auto !important; display:grid !important; grid-template-columns: 1fr 360px 320px !important; gap:28px 40px !important; align-items:start !important; box-sizing:border-box !important; }
+
+    .obf-footer-2026 .obf-brand{ display:flex !important; flex-direction:column !important; gap:16px !important; }
+    .obf-footer-2026 .obf-logo{ font-family:Georgia, "Times New Roman", Times, serif !important; color:var(--obf-accent) !important; letter-spacing:6px !important; font-weight:700 !important; font-size:20px !important; text-transform:uppercase !important; line-height:1 !important; }
+    .obf-footer-2026 .obf-tagline{ color:var(--obf-muted) !important; max-width:520px !important; font-size:15px !important; line-height:1.6 !important; margin:0 !important; opacity:0.95 !important; }
+
+    /* NAV: force vertical stacking and remove any list/indent defaults that could cause horizontal layout */
+    .obf-footer-2026 .obf-nav{ display:flex !important; flex-direction:column !important; align-items:flex-start !important; text-align:left !important; }
+    .obf-footer-2026 .obf-nav .obf-nav-title{ color:#6a8190 !important; font-size:13px !important; letter-spacing:1.2px !important; text-transform:uppercase !important; margin-bottom:18px !important; align-self:flex-start !important; }
+
+    /* Critical: ensure UL uses column layout regardless of global styles */
+    .obf-footer-2026 .obf-nav ul{ list-style:none !important; margin:0 !important; padding:0 !important; display:flex !important; flex-direction:column !important; gap:6px !important; width:100% !important; box-sizing:border-box !important; }
+
+    .obf-footer-2026 .obf-nav li{ display:block !important; margin:0 !important; padding:0 !important; width:100% !important; box-sizing:border-box !important; }
+
+    /* Links as full-width blocks so their first characters align vertically */
+    .obf-footer-2026 .obf-nav a{ display:block !important; width:100% !important; color:var(--obf-muted) !important; text-decoration:none !important; padding:6px 0 !important; padding-left:0 !important; margin:0 !important; font-size:16px !important; transition:color .15s ease !important; white-space:normal !important; box-sizing:border-box !important; text-align:left !important; }
+
+    .obf-footer-2026 .obf-nav a:hover{ color:#ffffff !important; }
+
+    /* right: contact */
+    .obf-footer-2026 .obf-contact{ text-align:right !important; }
+    .obf-footer-2026 .obf-contact .obf-contact-title{ color:#6a8190 !important; font-size:13px !important; letter-spacing:1.2px !important; text-transform:uppercase !important; margin-bottom:18px !important; }
+    .obf-footer-2026 .obf-contact .obf-contact-info{ margin:0 !important; font-size:15px !important; line-height:1.8 !important; color:var(--obf-muted) !important; }
+    .obf-footer-2026 .obf-contact .obf-contact-info a{ color:var(--obf-muted) !important; text-decoration:none !important; }
+    .obf-footer-2026 .obf-contact .obf-contact-info a:hover{ color:#fff !important; text-decoration:underline !important; }
+
+    .obf-footer-2026 .obf-divider{ border-top:1px solid var(--obf-divider) !important; margin-top:36px !important; margin-bottom:22px !important; }
+    .obf-footer-2026 .obf-bottom{ max-width:var(--obf-max-width) !important; margin:0 auto !important; padding:0 28px !important; box-sizing:border-box !important; display:flex !important; justify-content:space-between !important; gap:20px !important; align-items:flex-start !important; color:var(--obf-muted-2) !important; font-size:13px !important; line-height:1.6 !important; flex-wrap:wrap !important; }
+
+    /* responsive */
+    @media (max-width:1000px){
+      .obf-footer-2026 .obf-container{ grid-template-columns: 1fr 1fr !important; }
+      .obf-footer-2026 .obf-contact{ text-align:left !important; }
+      .obf-footer-2026 .obf-nav{ text-align:left !important; align-items:flex-start !important; }
+    }
+    @media (max-width:720px){
+      .obf-footer-2026{ padding:36px 18px 28px !important; }
+      .obf-footer-2026 .obf-container{ grid-template-columns: 1fr !important; gap:20px !important; }
+      .obf-footer-2026 .obf-brand{ order:0 !important; }
+      .obf-footer-2026 .obf-nav{ order:1 !important; }
+      .obf-footer-2026 .obf-contact{ order:2 !important; text-align:left !important; }
+      .obf-footer-2026 .obf-bottom{ padding:0 18px !important; flex-direction:column !important; align-items:flex-start !important; gap:12px !important; }
+      .obf-footer-2026 .obf-contact .obf-contact-title, .obf-footer-2026 .obf-nav .obf-nav-title { margin-bottom:12px !important; }
+      .obf-footer-2026 .obf-nav a { padding:6px 0 !important; }
+    }
+    /* Section-specific gradient backgrounds
+   (No footer changes — this stylesheet does not touch the footer) */
+
+/* WHY — warm, soft cream -> slate gradient for a friendly, professional panel */
+section#why {
+  background-color: #f8faf7;
+  background-image:
+    linear-gradient(135deg, rgba(255,250,243,0.95) 0%, rgba(243,247,250,0.95) 50%),
+    radial-gradient(600px 220px at 8% 12%, rgba(181,143,21,0.06), transparent 40%);
+  background-blend-mode: normal, overlay;
+  background-repeat: no-repeat;
+  color: #07202a;
+}
+
+/* CRITERIA — clean, airy with a subtle repeating-stripe texture */
+section#criteria {
+  background-color: #fbfbfc;
+  background-image:
+    linear-gradient(180deg, #ffffff 0%, #f4f7f8 45%),
+    repeating-linear-gradient(45deg, rgba(11,18,24,0.02) 0 1px, transparent 1px 14px);
+  background-size: cover;
+  background-position: center;
+  color: #081426;
+}
+
+/* FUNDING BANNER — gold themed, uplifted card look */
+section#funding-banner.funding-banner--gold {
+  background-color: #fffaf2;
+  background-image:
+    linear-gradient(180deg, rgba(242,211,145,0.14) 0%, rgba(242,211,145,0.06) 30%),
+    linear-gradient(90deg, rgba(183,135,47,0.06), rgba(230,178,26,0.02));
+  background-repeat: no-repeat;
+  background-size: cover;
+  color: #0b2a3d;
+}
+
+/* CONTACT — calm, trustworthy blue-green wash with hint of depth */
+section#contact {
+  background-color: #f3f8fa;
+  background-image:
+    linear-gradient(180deg, #f7fbfd 0%, #eef6f8 48%, #e6f2f6 100%),
+    radial-gradient(420px 260px at 92% 78%, rgba(11,22,32,0.03), transparent 30%);
+  background-repeat: no-repeat;
+  background-size: cover;
+  color: #071426;
+}
+
+/* Small helpers to ensure readability on each section */
+section#why,
+section#criteria,
+section#funding-banner,
+section#contact {
+  background-attachment: scroll;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Text color hints for darker/lighter backgrounds (override only where needed) */
+section#why, section#criteria, section#funding-banner, section#contact { color: #07202a; }
+  </style>
+
+  <div class="obf-container">
+    <!-- LEFT -->
+    <div class="obf-brand" aria-label="About Oakbridge">
+      <div class="obf-logo">OAKBRIDGE</div>
+      <p class="obf-tagline">Oakbridge is an operator-led acquisitions company partnering with business owners who are ready to transition, preserving their legacy while supporting long-term growth.</p>
+    </div>
+
+    <!-- CENTER -->
+    <nav class="obf-nav" aria-label="Footer navigation">
+      <div class="obf-nav-title">Navigation</div>
+      <ul>
+          <li><a href="#home" class="obf-link">Home</a></li>
+        <li><a href="#why" class="obf-link">Why Partner With Us</a></li>
+        <li><a href="#criteria" class="obf-link">Our Criteria</a></li>
+        <li><a href="team.html" class="obf-link">Meet our Founders</a></li>
+        <li><a href="#contact" class="obf-link">Contact Us</a></li>
+        </ul>
+      </ul>
+    </nav>
+
+   <div class="obf-contact" aria-label="Contact">
+  <div class="obf-contact-title">Contact</div>
+  <p class="obf-contact-info">
+    <a href="mailto:hello@oakbridgeholdings.co.uk" class="obf-link">info@oakbridgeih.co.uk</a><br>
+    <a href="tel:+447769380286" class="obf-link">+44 7769 380286</a><br>
+    Registered in England &amp; Wales
+  </p>
+</div>
+  </div>
+
+  <div class="obf-divider" role="separator" aria-hidden="true"></div>
+
+  <div class="obf-bottom" aria-hidden="false">
+    <div>© 2025 Oakbridge Investment Holdings Limited. Registered in England &amp; Wales.</div>
+ 
+  </div>
+</footer>
+
+  <script>
+    // Add interaction: reveal on scroll for subtle animations
+    (function(){
+      const observers = document.querySelectorAll('.fade-in');
+      const io = new IntersectionObserver((entries)=>{
+        entries.forEach(entry=>{
+          if(entry.isIntersecting){entry.target.classList.add('is-visible');io.unobserve(entry.target)}
+        })
+      },{threshold:0.12});
+      observers.forEach(o=>io.observe(o));
+    })();
+
+    // Basic form UX and validation (local only)
+    const form = document.getElementById('contact-form');
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const message = form.message.value.trim();
+
+      // simple validation
+      if(!name || !email || !message){
+        alert('Please complete required fields: name, email, and a short message.');
+        return;
+      }
+
+      // show sending state
+      const btn = form.querySelector('.submit');
+      const oldText = btn.textContent;
+      btn.textContent = 'Sending...';
+      btn.disabled = true;
+
+      // simulate a network delay (local only)
+      setTimeout(()=>{
+        btn.textContent = 'Message Sent';
+        btn.style.opacity = '0.95';
+        // show a tiny success overlay
+        const success = document.createElement('div');
+        success.setAttribute('role','status');
+        success.style.position='fixed';success.style.right='20px';success.style.bottom='20px';success.style.background='linear-gradient(90deg,var(--accent),var(--accent-2))';success.style.color='#06202a';success.style.padding='12px 16px';success.style.borderRadius='10px';success.style.boxShadow='0 8px 30px rgba(10,18,24,0.12)';success.textContent='Thanks — we received your message.';
+        document.body.appendChild(success);
+        setTimeout(()=>{document.body.removeChild(success)},3000);
+      },900);
+
+      setTimeout(()=>{btn.textContent = oldText;btn.disabled=false;form.reset()},3200);
+    });
+
+    // footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // file label hookup
+    const fileLabel = document.querySelector('.file-label');
+    const fileInput = document.getElementById('attachment');
+    if(fileLabel && fileInput){
+      fileLabel.addEventListener('click', ()=>fileInput.click());
+      fileInput.addEventListener('change', ()=>{
+        const f = fileInput.files[0];
+        if(f){
+          fileLabel.textContent = f.name + ' ('+ Math.round(f.size/1024) +'kb)';
+        } else {
+          fileLabel.textContent = 'Attach key documents (optional)';
+        }
+      });
+    }
+
+    // FAQ toggle
+    document.querySelectorAll('.faq-item').forEach(item=>{
+      const q = item.querySelector('.faq-question');
+      const a = item.querySelector('.faq-answer');
+      q.addEventListener('click', ()=>{
+        const open = a.style.display === 'block';
+        a.style.display = open ? 'none' : 'block';
+      });
+    });
+
+    // Close mobile menu when a link is clicked
+    document.querySelectorAll('.mobile-menu a').forEach(a=>{
+      a.addEventListener('click', ()=>{const cb=document.getElementById('menu-toggle'); if(cb) cb.checked=false;});
+    });
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,1924 @@
+<!doctype html>
+<!-- oakbridge-team-updated-gold-footer.html
+     Updated: advisor scrollbar hidden + tasteful gold accents + replaced footer with provided obf footer/sections.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Meet the Team — Oakbridge Investment Holdings</title>
+  <meta name="description" content="Meet the Oakbridge team: operators, advisors and deal professionals supporting owner-led transitions across the UK." />
+
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --max-width:1200px;
+      --accent:#d3ab1b;             /* richer gold */
+      --accent-2:#b58f15;          /* darker gold */
+      --accent-rgb: 211,171,27;    /* rgb for tints (gold) */
+      --bg-dark:#081426;
+      --muted:#6b7280;
+      --card:#ffffff;
+      --glass:rgba(255,255,255,0.04);
+      --shadow:0 12px 40px rgba(10,18,26,0.08);
+      --rounded:12px;
+      --nav-h:72px;
+      --ease:cubic-bezier(.2,.9,.3,1);
+      --focus: 3px solid rgba(211,171,27,0.22); /* stronger gold focus */
+      --accent-alt: #ff00d7; /* secondary accent if needed */
+    }
+
+    /* Reset / base */
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial;color:#0e2430;background:#f6f5f2;-webkit-font-smoothing:antialiased;line-height:1.45}
+    img{max-width:100%;height:auto;display:block}
+    a{color:inherit;text-decoration:none}
+    button{font-family:inherit}
+
+    /* layout helpers */
+    .wrap{max-width:var(--max-width);margin:0 auto;padding:0 20px}
+    .container{padding:48px 0}
+
+    /* NAV / header */
+    header{background:linear-gradient(180deg,rgba(8,18,31,0.95),rgba(8,18,31,0.78));position:sticky;top:0;z-index:60}
+    .nav{height:var(--nav-h);display:flex;align-items:center;justify-content:space-between}
+    .logo{font-family:Merriweather,serif;color:var(--accent);font-weight:900;letter-spacing:1.2px}
+    nav ul{display:flex;gap:18px;align-items:center;margin:0;padding:0;list-style:none}
+    nav a{color:#e9f3ff;font-weight:600;padding:6px 8px;border-radius:8px}
+    nav a[aria-current="page"]{background:rgba(255,255,255,0.04)}  
+    nav a:hover{color:var(--accent)}
+
+    .nav-cta{background:linear-gradient(90deg,var(--accent),var(--accent-2));padding:10px 14px;border-radius:10px;font-weight:800;color:#071426}
+
+    /* small, consistent focus for keyboard users */
+    :is(a,button,input)[tabindex],button:focus-visible,a:focus-visible,input:focus-visible{outline:none;box-shadow:var(--focus);border-radius:8px}
+
+  
+    /* Principles + CTA */
+    .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+    .principle{background:#fff;padding:18px;border-radius:12px;box-shadow:var(--shadow); border:1px solid rgba(var(--accent-rgb),0.06)}
+    .principle h4{margin:0 0 8px}
+
+    .cta-panel{margin-top:40px;background:linear-gradient(90deg,var(--accent),var(--accent-2));padding:24px;border-radius:12px;color:#071426;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .cta-panel .left{max-width:720px}
+
+    /* Footer replaced below with obf blocks (keeps site styling consistent) */
+
+    /* responsive */
+    @media (max-width:1024px){
+      .team-grid{grid-template-columns:repeat(2,1fr)}
+      .hero-grid{grid-template-columns:1fr}
+      h1{font-size:32px}
+      .hero-visual{height:240px}
+      .modal-card{grid-template-columns:200px 1fr}
+    }
+    @media (max-width:640px){
+      .team-grid{grid-template-columns:1fr}
+      .principles{grid-template-columns:1fr}
+      .modal-card{grid-template-columns:1fr}
+      .hero{padding:48px 0}
+      .hero-visual{display:none}
+      .advisors::before,.advisors::after{display:none}
+    }
+
+    /* reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      *{transition:none!important}
+      .advisor-track{scroll-snap-type:none}
+    }
+
+    /* small helpers */
+    .muted{color:var(--muted)}
+    .small{font-size:13px}
+  </style>
+</head>
+<body><!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Oakbridge — Team (transparent nav + fixed mobile menu bugfix)</title>
+<style>
+  :root{
+    --nav-h:72px;
+    --accent:#b58f15;
+    --accent-2:#e6b21a;
+    --focus: 0 0 0 3px rgba(181,143,21,0.18);
+    --nav-bg: rgba(8,18,31,0.18);
+    --panel-w:320px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  .hero{
+    position:relative;
+    min-height:460px;
+    display:flex;
+    align-items:center;
+    color:white;
+    padding:64px 0;
+    overflow:hidden;
+    background:#072233;
+  }
+
+  .hero-bg{
+    position:absolute;
+    inset:0;
+    z-index:0;
+    background-image: url('images/Grow\ revenue\ &\ followers\ with\ reliable\ freight\ partnerships.jfif');
+    background-size:cover;
+    background-position:center center;
+    transform:scale(1.03);
+    filter:contrast(.92) saturate(.95);
+  }
+
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:linear-gradient(180deg,rgba(7,12,18,0.75),rgba(7,12,18,0.45));
+    z-index:1;
+  }
+
+  header{
+    position:absolute;
+    top:0;
+    left:0;
+    right:0;
+    height:var(--nav-h);
+    z-index:10;
+    background: linear-gradient(180deg, var(--nav-bg), rgba(8,18,31,0.06));
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display:flex;
+    align-items:center;
+    border-bottom:1px solid rgba(255,255,255,0.02);
+    padding:0 20px;
+    transition: all 220ms ease;
+    will-change: transform, background;
+  }
+
+  header.is-fixed{
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    background: linear-gradient(180deg, rgba(8,18,31,0.92), rgba(8,18,31,0.92));
+    border-bottom:1px solid rgba(255,255,255,0.04);
+    box-shadow: 0 6px 18px rgba(5,10,18,0.45);
+    backdrop-filter: blur(8px);
+    z-index:120;
+  }
+
+  .wrap{
+    width:100%;
+    max-width:1180px;
+    margin:0 auto;
+  }
+.nav{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+
+/* .logo used to control sizing of the image */
+.logo img{
+  display:block;       /* remove inline spacing */
+  height:150px;         /* change to desired height */
+  width:auto;          /* keep aspect ratio */
+  object-fit:contain;
+}
+  nav ul{display:flex;gap:18px;align-items:center;margin:0;padding:0;list-style:none}
+  nav a{color:#e9f3ff;font-weight:600;padding:6px 8px;border-radius:8px;text-decoration:none}
+  nav a[aria-current="page"]{background:rgba(255,255,255,0.04)}
+  .nav-cta{background:linear-gradient(90deg,var(--accent),var(--accent-2));padding:10px 14px;border-radius:10px;font-weight:800;color:#071426;text-decoration:none}
+
+  /* Hamburger (hidden on desktop) */
+  .hamburger {
+    display:none;
+    background:transparent;
+    border:0;
+    padding:8px;
+    border-radius:8px;
+    cursor:pointer;
+  }
+  .hamburger svg { display:block; }
+
+  /* ========== FIXED: Off-canvas menu styles (hidden by transform) ========== */
+  .menu-overlay {
+    position:fixed;
+    inset:0;
+    background:rgba(3,6,10,0.45);
+    opacity:0;
+    pointer-events:none;
+    transition: opacity 220ms ease;
+    z-index:110;
+    display: none; /* hidden until shown */
+  }
+  .menu-overlay.is-visible {
+    display:block;
+    opacity:1;
+    pointer-events:auto;
+  }
+
+  .mobile-menu {
+    position:fixed;
+    top:0;
+    right:0;
+    width:var(--panel-w);
+    height:100vh;
+    transform: translateX(100%); /* fully off-screen to the right */
+    background: linear-gradient(180deg, rgba(6,10,16,0.98), rgba(10,18,28,0.98));
+    backdrop-filter: blur(8px);
+    box-shadow: -10px 0 30px rgba(2,6,12,0.6);
+    z-index:120;
+    transition: transform 300ms cubic-bezier(.2,.9,.2,1);
+    display:flex;
+    flex-direction:column;
+    padding:20px;
+    gap:18px;
+    pointer-events:auto;
+  }
+  .mobile-menu.is-open {
+    transform: translateX(0); /* slide into view */
+  }
+
+  .mobile-menu .menu-top {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+  }
+
+  /* MOBILE: align links to the left and add left margin so they aren't flush to the edge */
+  .mobile-menu nav {
+    width:100%;
+  }
+  .mobile-menu nav ul {
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    padding:12px 6px 18px;
+    margin:0;
+    align-items:flex-start;            /* left-align column items */
+  }
+  .mobile-menu nav a {
+    display:inline-block;
+    padding:10px 12px;
+    border-radius:8px;
+    color:#e9f3ff;
+    text-align:left;                   /* ensure link text is left-aligned */
+    margin-left:8px;                   /* small left margin from the panel edge */
+    width: calc(100% - 8px);           /* keeps clickable area full-width but leaves the left gutter */
+    box-sizing: border-box;
+  }
+
+  .mobile-cta {
+    margin-top:auto;
+    display:block;
+    text-align:center;
+    padding:12px 14px;
+    border-radius:10px;
+    background: linear-gradient(90deg,var(--accent),var(--accent-2));
+    color:#071426;
+    font-weight:800;
+    text-decoration:none;
+  }
+
+  .menu-close {
+    background:transparent;
+    border:0;
+    color:#e9f3ff;
+    padding:8px;
+    cursor:pointer;
+    border-radius:8px;
+    font-size:20px;
+    line-height:1;
+  }
+
+  :is(a,button,input)[tabindex],button:focus-visible,a:focus-visible,input:focus-visible{outline:none;box-shadow:var(--focus);border-radius:8px}
+
+  .hero .wrap{position:relative;z-index:5}
+  .hero-inner{ padding-top: calc(var(--nav-h) + 18px); }
+
+  .hero-grid{display:grid;grid-template-columns:1fr 380px;gap:28px;align-items:center}
+  .kicker{display:inline-block;padding:8px 14px;border-radius:20px;background:rgba(255,255,255,0.06);font-size:13px;letter-spacing:1.2px;color:rgba(255,255,255,0.95)}
+  h1{font-family:Merriweather,serif;font-size:36px;margin:14px 0 10px;line-height:1.02;text-shadow:0 8px 24px rgba(2,6,12,0.6)}
+  .hero-p{max-width:760px;color:rgba(235,243,255,0.95);font-size:17px}
+  .hero-actions{margin-top:18px;display:flex;gap:12px}
+  .btn{padding:10px 14px;border-radius:12px;font-weight:800;display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer}
+  .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#071426}
+  .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.10);color:#e9f4ff}
+
+  .hero-visual{width:100%;height:300px;border-radius:12px;overflow:hidden;background-size:cover;background-position:center center}
+
+  /* responsive: show hamburger and hide inline nav on smaller screens */
+  @media (max-width:980px){
+    nav ul { display:none; }
+    .nav-cta { display:none; } /* CTA moves into mobile menu */
+    .hamburger { display:inline-flex; align-items:center; justify-content:center; }
+
+    :root { --panel-w: 86vw; }
+  }
+
+  @media (max-width:640px){
+    header{padding:0 14px}
+    .nav-cta{padding:8px 10px}
+    .hero{padding:48px 0}
+  }
+
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr;gap:20px}
+    .hero-visual{height:220px}
+    h1{font-size:28px}
+
+    nav[aria-label="Primary navigation"]{display:none}
+    .nav-cta{display:none}
+    .nav-toggle{display:inline-flex;align-items:center;gap:8px}
+  }
+
+  @media (max-width:640px){
+    header{padding:0 14px}
+    .nav-cta{padding:8px 10px}
+    .hero{padding:48px 0}
+    :root{--offcanvas-w: 86vw}
+  }
+
+  body.has-fixed-header { padding-top: calc(var(--nav-h)); }
+
+  /* prevent body scroll while menu open */
+  body.menu-open { overflow: hidden; }
+</style>
+</head>
+<body>
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-bg" aria-hidden="true"></div>
+
+    <header id="site-header" role="banner" aria-label="Primary header">
+    <div class="wrap nav">
+  <div style="display:flex;gap:12px;align-items:center">
+    <div class="logo">
+      <img src="images/ChatGPT_Image_Mar_10__2026__10_57_54_AM-removebg-preview.png" alt="Oakbridge logo" />
+    </div>
+  </div>
+
+
+        <nav aria-label="Primary navigation">
+          <ul>
+        <li><a href="index.html">Home</a></li>
+<li><a href="index.html#why">Why Partner With Us</a></li>
+<li><a href="index.html#criteria">Our Criteria</a></li>
+<li><a href="index.html#founders">Meet our Founders</a></li>
+
+<li><a href="index.html#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div style="display:flex;align-items:center;gap:12px">
+          <button class="hamburger" id="mobile-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg width="22" height="16" viewBox="0 0 22 16" fill="none" aria-hidden="true"><path d="M0 1.5h22M0 8h22M0 14.5h22" stroke="#e9f3ff" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+          <a class="nav-cta" href="index.html#contact">Get In Touch</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap hero-inner">
+      <div class="hero-grid" role="region" aria-label="hero content">
+        <div>
+        <h1 id="hero-title">Acquiring and Growing Established UK Small Businesses</h1>
+<p class="hero-p">
+Oakbridge Investment Holdings is an operator-led acquisitions company. We partner with business owners who are ready to transition, preserve their legacy, and take a hands-on role in growing the business from day one.
+</p>
+          <div class="hero-actions" role="toolbar" aria-label="Hero actions">
+       
+          </div>
+        </div>
+
+        <div class="hero-visual" role="img" aria-label="Team meeting and offices background image" style="background-image:url('/mnt/data/Capture1.PNG')"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Off-canvas overlay & panel (initially hidden) -->
+  <div class="menu-overlay" id="menu-overlay" tabindex="-1" aria-hidden="true"></div>
+
+  <aside id="mobile-menu" class="mobile-menu" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="mobile-menu-title">
+    <div class="menu-top">
+      <div style="display:flex;gap:12px;align-items:center">
+        <div class="logo">OAKBRIDGE</div>
+      </div>
+      <button class="menu-close" id="menu-close" aria-label="Close menu">&times;</button>
+    </div>
+
+    <nav aria-label="Mobile navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#why">Why Partner With Us</a></li>
+          <li><a href="index.html#criteria">Our Criteria</a></li>
+        <li><a href="index.html#founders">Meet our Founders</a></li>
+      
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <a class="mobile-cta" href="index.html#contact">Get In Touch</a>
+  </aside>
+
+<script>
+(function(){
+  const header = document.getElementById('site-header');
+  const body = document.body;
+  const mobileToggle = document.getElementById('mobile-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const menuOverlay = document.getElementById('menu-overlay');
+  const menuClose = document.getElementById('menu-close');
+
+  const focusableSelector = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  let lastFocusedBeforeOpen = null;
+
+  const getHeaderHeight = () => {
+    if (!header) return parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 72;
+    return Math.ceil(header.getBoundingClientRect().height);
+  };
+
+  const onScroll = () => {
+    const scrollY = window.scrollY || window.pageYOffset;
+    if (scrollY > 8) {
+      if (!header.classList.contains('is-fixed')) {
+        header.classList.add('is-fixed');
+        body.classList.add('has-fixed-header');
+      }
+    } else {
+      if (header.classList.contains('is-fixed')) {
+        header.classList.remove('is-fixed');
+        body.classList.remove('has-fixed-header');
+      }
+    }
+  };
+  window.addEventListener('scroll', onScroll, { passive:true });
+  window.addEventListener('load', onScroll);
+
+  // open mobile menu
+  const openMenu = () => {
+    lastFocusedBeforeOpen = document.activeElement;
+    mobileMenu.classList.add('is-open');
+    mobileMenu.setAttribute('aria-hidden', 'false');
+    menuOverlay.classList.add('is-visible');
+    menuOverlay.setAttribute('aria-hidden', 'false');
+    if (mobileToggle) mobileToggle.setAttribute('aria-expanded', 'true');
+    body.classList.add('menu-open');
+
+    const first = mobileMenu.querySelector(focusableSelector);
+    if (first) first.focus();
+
+    document.addEventListener('focus', trapFocus, true);
+    document.addEventListener('keydown', onKeyDown);
+  };
+
+  // close mobile menu
+  const closeMenu = () => {
+    mobileMenu.classList.remove('is-open');
+    mobileMenu.setAttribute('aria-hidden', 'true');
+    menuOverlay.classList.remove('is-visible');
+    menuOverlay.setAttribute('aria-hidden', 'true');
+    if (mobileToggle) mobileToggle.setAttribute('aria-expanded', 'false');
+    body.classList.remove('menu-open');
+
+    document.removeEventListener('focus', trapFocus, true);
+    document.removeEventListener('keydown', onKeyDown);
+
+    if (lastFocusedBeforeOpen && typeof lastFocusedBeforeOpen.focus === 'function') {
+      lastFocusedBeforeOpen.focus();
+    } else if (mobileToggle) {
+      mobileToggle.focus();
+    }
+  };
+
+  const trapFocus = (evt) => {
+    if (!mobileMenu.classList.contains('is-open')) return;
+    if (mobileMenu.contains(evt.target)) return;
+    const first = mobileMenu.querySelector(focusableSelector);
+    if (first) first.focus();
+    evt.stopPropagation();
+  };
+
+  const onKeyDown = (evt) => {
+    if (evt.key === 'Escape') {
+      closeMenu();
+    }
+    if (evt.key === 'Tab') {
+      const focusables = Array.from(mobileMenu.querySelectorAll(focusableSelector)).filter(el => el.offsetParent !== null);
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (!evt.shiftKey && document.activeElement === last) {
+        evt.preventDefault();
+        first.focus();
+      } else if (evt.shiftKey && document.activeElement === first) {
+        evt.preventDefault();
+        last.focus();
+      }
+    }
+  };
+
+  mobileToggle && mobileToggle.addEventListener('click', () => {
+    const expanded = mobileToggle.getAttribute('aria-expanded') === 'true';
+    if (expanded) closeMenu(); else openMenu();
+  });
+
+  menuClose && menuClose.addEventListener('click', closeMenu);
+  menuOverlay && menuOverlay.addEventListener('click', closeMenu);
+
+  // anchor click: close menu then scroll with offset
+  const scrollToWithOffset = (targetEl) => {
+    if (!targetEl) return;
+    const headerHeight = getHeaderHeight();
+    const rect = targetEl.getBoundingClientRect();
+    const absoluteTop = rect.top + window.pageYOffset;
+    const scrollTo = Math.max(absoluteTop - headerHeight + 1, 0);
+    window.scrollTo({ top: scrollTo, behavior: 'smooth' });
+  };
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', (e) => {
+      const href = a.getAttribute('href');
+      if (!href || !href.startsWith('#')) return;
+      const id = href.slice(1);
+      const target = document.getElementById(id);
+      if (!target) return;
+      e.preventDefault();
+      // close menu first for mobile UX
+      if (mobileMenu.classList.contains('is-open')) closeMenu();
+      scrollToWithOffset(target);
+      history.replaceState(null, '', '#' + id);
+    });
+  });
+
+  document.querySelectorAll('button[data-target]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-target');
+      const target = document.getElementById(id);
+      if (target) {
+        if (mobileMenu.classList.contains('is-open')) closeMenu();
+        scrollToWithOffset(target);
+      }
+    });
+  });
+
+  // force close on resize to desktop
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 980 && mobileMenu.classList.contains('is-open')) {
+      closeMenu();
+    }
+  });
+
+  window.addEventListener('load', () => {
+    // ensure menu is closed and hidden on load
+    closeMenu();
+    onScroll();
+  });
+
+})();
+</script>
+
+</body>
+</html>
+  <!-- MAIN -->
+  <main class="container wrap" id="team">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      
+     
+
+   <section id="team-spotlight" class="team-spotlight" aria-labelledby="team-spotlight-title" role="region">
+  <style>
+    /* Left-aligned image — stable grid with no overlap */
+    :root { --panel-radius:12px; --accent:#d3ab1b; --muted:#475569; --text:#0b2a3d; }
+
+    .team-spotlight { margin:28px 0; font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial; }
+    .team-spotlight .inner {
+      max-width:1200px;
+      margin:0 auto;
+      padding:24px;
+      display:grid;
+      grid-template-columns: 420px 1fr;    /* left column = image, right column = text */
+      gap:28px;
+      align-items:center;                  /* vertically center image with text */
+      box-sizing:border-box;
+      background: linear-gradient(180deg, rgba(211,171,27,0.02), transparent);
+      border-radius: calc(var(--panel-radius) + 2px);
+    }
+
+    /* PHOTO: locked to left column, fixed aspect, no overlap */
+    .team-spotlight figure.photo-wrap {
+      margin:0;
+      padding:0;
+      border-radius: var(--panel-radius);
+      overflow:hidden;
+      background:#f7f7f6;
+      border:1px solid rgba(11,18,24,0.04);
+      box-shadow:0 18px 36px rgba(11,18,24,0.06);
+      width:100%;
+      aspect-ratio: 4 / 3;
+      max-height:520px;
+      display:block;
+      align-self:center;
+      position:relative;
+      z-index:0;
+    }
+
+    /* image fills the left block; object-position keeps faces toward the content */
+    .team-spotlight figure.photo-wrap img{
+      width:100%;
+      height:100%;
+      display:block;
+      object-fit:cover;          /* use 'contain' modifier to preserve whole image */
+      object-position: right center; /* bias the focal point toward the text on the right */
+      transition: transform .35s ease, filter .35s ease;
+      transform-origin:center;
+      z-index:0;
+    }
+
+    /* Prevent image from overlapping the content (safety padding on the content column) */
+    .team-spotlight .content {
+      position:relative;
+      z-index:1;
+      padding:6px 6px 6px 0;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+
+    .team-spotlight h3{ margin:0; font-size:22px; font-weight:800; color:var(--text); font-family:Merriweather, serif; }
+    .team-spotlight .lead{ color:var(--muted); font-size:15px; margin:0 0 6px 0; }
+    .team-spotlight p{ margin:0; color:var(--muted); line-height:1.6; font-size:15px; }
+    .team-spotlight .meta-note{ font-size:13px; color:var(--muted); margin-top:6px; }
+
+    /* Read-more styles */
+    .read-more-wrap {
+      margin-top:6px;
+    }
+    .read-toggle {
+      display:inline-block;
+      margin-top:8px;
+      background:none;
+      border:0;
+      color:var(--accent);
+      font-weight:700;
+      cursor:pointer;
+      padding:6px 0;
+      font-size:15px;
+    }
+    .read-toggle:focus { outline:2px solid rgba(211,171,27,0.2); outline-offset:3px; border-radius:6px; }
+
+    /* collapsible container - will be animated by JS for smooth height */
+    .more-content {
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height 360ms ease;
+    }
+    .more-content.open {
+      /* max-height will be set inline via JS to content height for smooth animation */
+    }
+
+    /* Optional modifiers:
+       - .photo-wrap.contain img => object-fit:contain (no crop)
+       - .photo-wrap.flip img => mirror horizontally so subjects face the other direction
+    */
+    .team-spotlight figure.photo-wrap.contain img { object-fit:contain; object-position:center; background:#f7f7f6; }
+    .team-spotlight figure.photo-wrap.flip img { transform: scaleX(-1); }
+
+    /* Responsive: keep image left on wider phones but stack cleanly on very small screens */
+    @media (max-width:820px){
+      .team-spotlight .inner{ grid-template-columns: 1fr; gap:18px; padding:16px; }
+      /* keep image visually left of the text by using CSS order when stacked */
+      .team-spotlight figure.photo-wrap{ order:0; aspect-ratio: 16/9; max-height:360px; }
+      .team-spotlight .content{ order:1; }
+      .team-spotlight .content::before{ height:44px; width:5px; }
+    }
+  </style>
+<style>
+  /* give every paragraph inside .more-content a gap */
+  .more-content p {
+    margin: 0 0 1rem 0; /* bottom spacing 1rem (adjust as needed) */
+  }
+
+  /* optional: remove extra space after the last paragraph */
+  .more-content p:last-child {
+    margin-bottom: 0;
+  }
+</style>
+  <div class="inner">
+    <!-- Use 'contain' to avoid cropping, use 'flip' to mirror the image. Example:
+         <figure class="photo-wrap contain flip"> -->
+    <figure class="photo-wrap" role="img" aria-label="Team photograph">
+      <img src="images/WhatsApp Image 2026-03-11 at 2.34.29 PM.jpeg" alt="Group photo of the team" />
+    </figure>
+
+    <div class="content">
+      <h3 id="team-spotlight-title">Founders &amp; Team — Oakbridge Investment Holdings</h3>
+      <div class="lead">Samuel and Joseph are long-time collaborators who have combined entrepreneurial and operating experience to found Oakbridge.</div>
+
+      <!-- Short visible intro (keeps your original brief content) -->
+      <p class="summary">Oakbridge Investment Holdings was founded by Samuel and Joseph, long-time collaborators whose shared interest in ideas, entrepreneurship and business building spans more than two decades. Their journey began over 23 years ago as university students in Nigeria when Joseph’s family moved into Dapo’s neighbourhood. What started as a friendship built around shared curiosity — exchanging books, discussing ideas and debating business and investing concepts — quickly evolved into a long-standing partnership centred on entrepreneurship and business transformation.</p>
+
+      <p class="">Even early in their careers, the pair demonstrated a natural inclination toward identifying overlooked opportunities. Shortly after graduating, they explored the possibility of leasing and revitalising a domestic gas plant that had become moribund following the death of its owner. While circumstances at the time did not allow them to pursue the opportunity, a few years later another operator executed a similar strategy and the plant has since grown into a thriving platform business — an early confirmation of their instinct for identifying value in established but under-optimised enterprises.</p>
+
+      <!-- Read-more wrapper: hidden by default; revealed when button is clicked -->
+      <div class="read-more-wrap">
+        <div id="moreContent" class="more-content" aria-hidden="true">
+         
+          <p>Over the years, Samuel and Joseph have built complementary experience across operations, business development, sales and strategic growth. Alongside their professional careers, they have also collaborated on entrepreneurial ventures, including TRIPOD Ventures, a software marketing business which was later acquired by a third partner who was a software developer.</p>
+
+          <p>Since relocating to the United Kingdom in 2022, they have taken a deliberate and thoughtful approach to understanding the UK business landscape. This has included working within UK organisations, studying the operating environment, attending industry events, and engaging with business owners and operators across sectors. Through this process they developed a deep appreciation for the strength and diversity of the UK’s small and medium-sized business ecosystem.</p>
+
+          <p>Oakbridge Investment Holdings represents the culmination of that journey: a long-term platform through which Joseph and Samuel seek to acquire and operate an enduring business, support its continued growth, and steward them into their next chapter.</p>
+        </div>
+
+        <!-- Toggle button -->
+        <button type="button"
+                class="read-toggle"
+                id="readToggle"
+                aria-expanded="false"
+                aria-controls="moreContent">
+          Read more…
+        </button>
+
+        <!-- Fallback for users without JS: display full content -->
+        <noscript>
+          <div style="margin-top:8px;">
+            <!-- repeat the long content here for non-JS users -->
+            <p>Oakbridge Investment Holdings was founded by Samuel and Joseph, long-time collaborators whose shared interest in ideas, entrepreneurship and business building spans more than two decades. Their journey began over 23 years ago as university students in Nigeria when Joseph’s family moved into Dapo’s neighbourhood. What started as a friendship built around shared curiosity — exchanging books, discussing ideas and debating business and investing concepts — quickly evolved into a long-standing partnership centred on entrepreneurship and business transformation.</p>
+            <p>... [full content continues as above] ...</p>
+          </div>
+        </noscript>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('readToggle');
+      const more = document.getElementById('moreContent');
+
+      if (!btn || !more) return;
+
+      function openMore() {
+        // Set max-height to scrollHeight to animate open
+        more.style.maxHeight = more.scrollHeight + 'px';
+        more.classList.add('open');
+        more.setAttribute('aria-hidden', 'false');
+        btn.setAttribute('aria-expanded', 'true');
+        btn.textContent = 'Read less';
+      }
+
+      function closeMore() {
+        // Animate collapse: set to current height then to 0
+        more.style.maxHeight = more.scrollHeight + 'px';
+        // Allow the browser to register the initial maxHeight before collapsing
+        requestAnimationFrame(() => {
+          more.style.maxHeight = '0';
+        });
+        more.classList.remove('open');
+        more.setAttribute('aria-hidden', 'true');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.textContent = 'Read more…';
+      }
+
+      btn.addEventListener('click', () => {
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        if (!expanded) {
+          openMore();
+        } else {
+          closeMore();
+        }
+      });
+
+      // If the section is opened and the window resizes, ensure maxHeight matches content
+      let resizeTimeout;
+      window.addEventListener('resize', () => {
+        if (more.classList.contains('open')) {
+          clearTimeout(resizeTimeout);
+          resizeTimeout = setTimeout(() => {
+            more.style.maxHeight = more.scrollHeight + 'px';
+          }, 120);
+        }
+      });
+    })();
+  </script>
+</section><!-- TEAM SECTION: founders with monogram avatars (updated: removed bio modal, added LinkedIn links) -->
+<!-- TEAM SECTION: founders with monogram avatars (updated: removed bio modal, added LinkedIn links) -->
+<section class="team-block" aria-labelledby="team-heading">
+  <h2 id="team-heading" class="visually-hidden">Meet our Founders</h2>
+
+  <p class="intro">
+    Meet our founders — Samuel and Joseph, long-time collaborators whose partnership and experience anchor Oakbridge's investment and operating approach.
+  </p>
+
+  <div class="team-grid" id="team-grid" aria-label="Leadership team">
+    <!-- Founder: Oladapo Samuel Okunogbe -->
+    <article class="member" data-key="dapo" tabindex="0" aria-labelledby="name-dapo" role="article">
+      <div class="meta">
+        <div id="name-dapo" class="name">Oladapo Samuel Okunogbe</div>
+        <div class="role">Co-Founder &amp; Partner</div>
+      </div>
+
+      <div class="member-foot">
+        <a class="social-link" href="https://www.linkedin.com/mwlite/profile/in/dapo-okunogbe-8b5241331"
+           target="_blank" rel="noopener noreferrer"
+           aria-label="Oladapo Samuel Okunogbe LinkedIn (opens in new tab)">
+          <!-- LinkedIn SVG (kept inline for crispness) -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path fill="#0A66C2" d="M20.447 20.452h-3.554v-5.569c0-1.328-.025-3.037-1.852-3.037-1.853 0-2.136 1.446-2.136 2.94v5.666H9.351V9h3.414v1.561h.049c.476-.9 1.637-1.852 3.369-1.852 3.602 0 4.268 2.372 4.268 5.455v6.288zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zm1.777 13.019H3.56V9h3.554v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.728v20.543C0 23.226.792 24 1.771 24h20.451C23.205 24 24 23.226 24 22.271V1.728C24 .774 23.205 0 22.225 0z"/>
+          </svg>
+        </a>
+
+        <a class="small muted" href="mailto:samuel@oakbridgeih.co.uk">samuel@oakbridgeih.co.uk</a>
+      </div>
+    </article>
+
+    <!-- Founder: Joseph Adio -->
+    <article class="member" data-key="joseph" tabindex="0" aria-labelledby="name-joseph" role="article">
+      <div class="meta">
+        <div id="name-joseph" class="name">Joseph Adio</div>
+        <div class="role">Co-Founder &amp; Partner</div>
+      </div>
+
+      <div class="member-foot">
+        <a class="social-link" href="https://www.linkedin.com/in/oluwaseun-adio"
+           target="_blank" rel="noopener noreferrer"
+           aria-label="Joseph Adio LinkedIn (opens in new tab)">
+          <!-- LinkedIn SVG -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path fill="#0A66C2" d="M20.447 20.452h-3.554v-5.569c0-1.328-.025-3.037-1.852-3.037-1.853 0-2.136 1.446-2.136 2.94v5.666H9.351V9h3.414v1.561h.049c.476-.9 1.637-1.852 3.369-1.852 3.602 0 4.268 2.372 4.268 5.455v6.288zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zm1.777 13.019H3.56V9h3.554v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.728v20.543C0 23.226.792 24 1.771 24h20.451C23.205 24 24 23.226 24 22.271V1.728C24 .774 23.205 0 22.225 0z"/>
+          </svg>
+        </a>
+
+        <a class="small muted" href="mailto:joseph@oakbridgeih.co.uk">joseph@oakbridgeih.co.uk</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+  :root{
+    --card:#ffffff;
+    --muted:#6b7280;
+    --accent:#f3c06b;
+    --accent-2:#ffd98a;
+    --accent-rgb:243,192,107;
+    --rounded:14px;
+    --ease:cubic-bezier(.2,.9,.3,1);
+  }
+
+  .visually-hidden{position:absolute!important;height:1px;width:1px;overflow:hidden;clip:rect(1px,1px,1px,1px);white-space:nowrap;border:0;padding:0;margin:-1px}
+
+  .team-block{max-width:1100px;margin:0 auto;padding:20px;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial}
+  .team-block .intro{color:var(--muted);margin-bottom:14px;font-size:15px}
+
+  .team-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap:18px;
+  }
+
+  /* Minimal card: only name, role and contact links visible inside border */
+  .member{
+    position:relative;
+    background:var(--card);
+    padding:18px 18px 16px 28px; /* extra left padding for accent */
+    border-radius:var(--rounded);
+    border:1px solid rgba(var(--accent-rgb),0.10);
+    box-shadow: 0 10px 28px rgba(11,18,24,0.06);
+    transition: transform .26s var(--ease), box-shadow .26s var(--ease), border-color .26s var(--ease);
+    overflow:visible;
+    min-height:110px; /* keeps cards compact */
+  }
+
+  /* slim left accent bar for visual identity */
+  .member::before{
+    content:"";
+    position:absolute;
+    left:8px;
+    top:12px;
+    bottom:12px;
+    width:6px;
+    border-radius:6px;
+    background: linear-gradient(180deg, var(--accent), var(--accent-2));
+    box-shadow: 0 6px 18px rgba(var(--accent-rgb),0.06);
+  }
+
+  .member:hover, .member:focus-within{
+    transform: translateY(-6px);
+    box-shadow: 0 26px 60px rgba(11,18,24,0.10);
+    border-color: rgba(var(--accent-rgb),0.18);
+  }
+
+  /* tightened vertical spacing between name, role, and the contact links */
+  .meta{display:flex;flex-direction:column;gap:4px} /* reduced from 6px */
+  .name{font-weight:800;font-size:16px;color:#0b2a33}
+  .role{color:var(--muted);font-weight:700;font-size:13px;margin-bottom:0} /* ensure no extra bottom margin */
+
+  .member-foot{
+    margin-top:6px; /* reduced from 12px to bring links closer to role */
+    display:flex;
+    gap:8px; /* slightly reduced gap between social icon and email text */
+    align-items:center;
+    flex-wrap:wrap;
+  }
+
+  .social-link{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:6px;background:transparent;border:0;cursor:pointer;text-decoration:none}
+  .social-link svg{display:block}
+  .small.muted{color:var(--muted);font-size:13px;text-decoration:none}
+
+  /* Compact, accessible focus states */
+  .member:focus{outline:3px solid rgba(var(--accent-rgb),0.07);outline-offset:4px}
+  .social-link:focus{outline:2px solid rgba(var(--accent-rgb),0.14);outline-offset:2px;border-radius:6px}
+
+  /* Responsive tweaks */
+  @media (max-width:520px){
+    .member{padding:16px 14px 14px 22px}
+    .member::before{left:6px;top:10px;bottom:10px;width:5px}
+    /* slightly tighter on small screens */
+    .meta{gap:3px}
+    .member-foot{margin-top:6px; gap:8px}
+  }
+  /* FORCE-TIGHTEN: reduce empty space between role and links */
+.member {
+  min-height: 0 !important;            /* remove forced tall card */
+  padding: 12px 14px 8px 22px !important; /* much smaller bottom padding */
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  align-items: flex-start !important;
+}
+
+.member::before {
+  /* keep visual accent but slightly shortened to match new padding */
+  top: 10px !important;
+  bottom: 10px !important;
+}
+
+.meta {
+  gap: 2px !important;                 /* tighten name -> role spacing */
+  margin-bottom: 0 !important;
+}
+
+.role {
+  margin: 0 !important;
+  line-height: 1 !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+
+.member-foot {
+  margin-top: 4px !important;          /* bring links up closer to role */
+  gap: 6px !important;                 /* tighten icon <-> email spacing */
+  align-items: center !important;
+}
+
+/* make sure inline link size doesn't push layout */
+.social-link {
+  width: 28px !important;
+  height: 28px !important;
+  flex: 0 0 28px !important;
+}
+
+/* small-screen overrides */
+@media (max-width:520px) {
+  .member { padding: 10px 12px 6px 18px !important; }
+  .member::before { top: 8px !important; bottom: 8px !important; width:5px !important; }
+  .meta { gap: 2px !important; }
+  .member-foot { margin-top: 4px !important; gap: 6px !important; }
+}
+</style>
+<style>
+/* Added styles for the social link (LinkedIn icon) */
+.member-foot{margin-top:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.social-link{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:8px;background:linear-gradient(180deg,rgba(243,192,107,0.08),rgba(255,217,138,0.03));border:1px solid rgba(var(--accent-rgb,243,192,107),0.07);box-shadow:0 6px 18px rgba(243,192,107,0.04);text-decoration:none}
+.social-link svg{display:block;width:18px;height:18px}
+.social-link:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(243,192,107,0.10)}
+.small.muted{color:var(--muted);font-size:13px;text-decoration:none}
+</style>
+<!-- Modal (single reusable dialog) -->
+<div id="bio-modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-name" aria-describedby="modal-bio">
+  <div class="modal-card" role="document">
+    <div class="modal-left">
+      <div class="modal-avatar" id="modal-avatar" aria-hidden="true">
+        <!-- larger monogram will be injected here by JS -->
+        <svg viewBox="0 0 260 260" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Monogram">
+          <defs>
+            <linearGradient id="gm" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#f3c06b"></stop>
+              <stop offset="1" stop-color="#ffd98a"></stop>
+            </linearGradient>
+          </defs>
+          <circle cx="130" cy="130" r="120" fill="url(#gm)" stroke="rgba(43,34,8,0.14)" stroke-width="3"></circle>
+          <text x="50%" y="56%" class="mono-text-large" text-anchor="middle" dominant-baseline="middle">AA</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="modal-right">
+      <button class="close" id="modal-close" aria-label="Close dialog">&times;</button>
+      <h3 id="modal-name"></h3>
+      <div class="role muted" id="modal-role"></div>
+      <div class="modal-body" id="modal-bio"></div>
+      <div class="modal-contact" id="modal-contact"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Script: updated to inject monogram into modal and keep accessible behavior -->
+<script>
+(function () {
+  const BIOS = {
+    "dapo": {
+      name: "Oladapo Samuel Okunogbe",
+      role: "Co-Founder & Partner — Deal sourcing & operations",
+      email: "samuel@oakbridge.co.uk",
+      initials: "OS",
+     
+    },
+    "joseph": {
+      name: "Joseph Adio",
+      role: "Co-Founder & Partner — Strategy & governance",
+      email: "joseph@oakbridgeih@co.uk",
+      initials: "JA",
+  
+    }
+  };
+
+  const modal = document.getElementById('bio-modal');
+  const modalName = document.getElementById('modal-name');
+  const modalRole = document.getElementById('modal-role');
+  const modalBio = document.getElementById('modal-bio');
+  const modalContact = document.getElementById('modal-contact');
+  const modalAvatar = document.getElementById('modal-avatar');
+  const closeBtn = document.getElementById('modal-close');
+  let lastFocused = null;
+
+  function createMonogramSVG(initials, size = 260, small = false) {
+    // returns an HTML string for a circular gradient monogram
+    const viewBoxSize = size;
+    const circleR = Math.floor(viewBoxSize * 0.46);
+    const cx = Math.floor(viewBoxSize / 2);
+    const cy = cx;
+    const textY = small ? "54%" : "56%";
+    const textClass = small ? "mono-text" : "mono-text-large";
+    const gradientId = small ? `g-${initials}-${Math.random().toString(36).slice(2,8)}` : `gm-${initials}-${Math.random().toString(36).slice(2,8)}`;
+    return `
+      <svg viewBox="0 0 ${viewBoxSize} ${viewBoxSize}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Monogram: ${initials}">
+        <defs>
+          <linearGradient id="${gradientId}" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0" stop-color="#f3c06b"></stop>
+            <stop offset="1" stop-color="#ffd98a"></stop>
+          </linearGradient>
+        </defs>
+        <circle cx="${cx}" cy="${cy}" r="${circleR}" fill="url(#${gradientId})" stroke="rgba(11,18,24,0.06)" stroke-width="${Math.max(2, Math.round(viewBoxSize * 0.01))}"></circle>
+        <text x="50%" y="${textY}" class="${textClass}" text-anchor="middle" dominant-baseline="middle">${initials}</text>
+      </svg>
+    `;
+  }
+
+  function openModal(key) {
+    const data = BIOS[key];
+    if (!data) return;
+    modalName.textContent = data.name;
+    modalRole.innerHTML = data.role;
+    modalBio.innerHTML = data.bio;
+    modalContact.innerHTML = `<a href="mailto:${data.email}" class="small muted">${data.email}</a>`;
+    // inject a larger monogram based on initials
+    const initials = data.initials || (data.name.split(' ').map(n => n[0]).slice(0,2).join('').toUpperCase());
+    modalAvatar.innerHTML = createMonogramSVG(initials, 260, false);
+    modalAvatar.setAttribute('aria-label', `Monogram for ${data.name}`);
+    modal.setAttribute('aria-hidden', 'false');
+    modal.classList.add('open');
+    lastFocused = document.activeElement;
+    closeBtn.focus();
+    document.addEventListener('keydown', handleKeyDown);
+    trapFocus(modal);
+  }
+
+  function closeModal() {
+    modal.setAttribute('aria-hidden', 'true');
+    modal.classList.remove('open');
+    document.removeEventListener('keydown', handleKeyDown);
+    releaseTrap();
+    if (lastFocused) lastFocused.focus();
+  }
+
+  function handleKeyDown(e) {
+    if (e.key === 'Escape') closeModal();
+  }
+
+  // focus trap
+  let focusableElements = [];
+  let firstFocusable = null;
+  let lastFocusable = null;
+  function trapFocus(container) {
+    focusableElements = Array.from(container.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'))
+      .filter(el => !el.hasAttribute('disabled'));
+    firstFocusable = focusableElements[0];
+    lastFocusable = focusableElements[focusableElements.length - 1];
+    container.addEventListener('keydown', handleTrap);
+  }
+  function handleTrap(e) {
+    if (e.key !== 'Tab') return;
+    if (e.shiftKey) {
+      if (document.activeElement === firstFocusable) {
+        e.preventDefault();
+        lastFocusable.focus();
+      }
+    } else {
+      if (document.activeElement === lastFocusable) {
+        e.preventDefault();
+        firstFocusable.focus();
+      }
+    }
+  }
+  function releaseTrap() {
+    modal.removeEventListener('keydown', handleTrap);
+  }
+
+  document.querySelectorAll('.pill[data-bio]').forEach(btn => {
+    btn.addEventListener('click', () => openModal(btn.dataset.bio));
+  });
+
+  closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', (evt) => {
+    if (evt.target === modal) closeModal();
+  });
+
+  document.querySelectorAll('.member').forEach(el => {
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        const key = el.getAttribute('data-key');
+        if (key) openModal(key);
+        e.preventDefault();
+      }
+    });
+  });
+
+})();
+</script>
+
+<style>
+/* TEAM styles — monogram avatars + modal adjustments */
+:root{
+  --card:#ffffff;
+  --rounded:12px;
+  --muted:#6b7280;
+  --accent:#f3c06b;
+  --accent-2:#ffd98a;
+  --accent-rgb:243,192,107;
+  --ease:cubic-bezier(.2,.9,.3,1);
+}
+
+.visually-hidden{position:absolute!important;height:1px;width:1px;overflow:hidden;clip:rect(1px,1px,1px,1px);white-space:nowrap;border:0;padding:0;margin:-1px}
+
+.team-block{max-width:1100px;margin:0 auto;padding:18px}
+.team-block .intro{color:var(--muted);margin-bottom:12px;font-size:15px}
+
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+
+.member{
+  background:var(--card);
+  padding:18px;
+  border-radius:var(--rounded);
+  box-shadow:0 12px 30px rgba(11,18,24,0.06);
+  display:flex;flex-direction:column;gap:12px;
+  transition:transform .28s var(--ease),box-shadow .28s var(--ease);
+  border-top:4px solid rgba(var(--accent-rgb),0.16);
+  border:1px solid rgba(var(--accent-rgb),0.08);
+  min-height:360px;
+}
+.member:hover,.member:focus-within{
+  transform:translateY(-8px);
+  box-shadow:
+    0 30px 60px rgba(11,18,24,0.10),
+    0 12px 36px rgba(var(--accent-rgb),0.10);
+}
+
+/* avatar area: monogram + initials fallback */
+.avatar{
+  width:100%;
+  height:160px;
+  border-radius:10px;
+  background:linear-gradient(180deg,#eef6f7,#f7fbfb);
+  display:flex;align-items:center;justify-content:center;font-weight:900;color:#0b2a33;font-size:36px;
+  position:relative;overflow:hidden;border:1px solid rgba(var(--accent-rgb),0.06);
+}
+
+/* signature svg sizing */
+.signature{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.signature svg{width:84%;height:84%}
+
+/* monogram text styles */
+.mono-text{
+  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+  font-size:32px;
+  fill:#08111a;
+  font-weight:900;
+  letter-spacing:0.5px;
+}
+.mono-text-large{
+  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+  font-size:64px;
+  fill:#08111a;
+  font-weight:900;
+  letter-spacing:1px;
+}
+
+/* initials fallback */
+.initials{
+  position:absolute;
+  right:12px;
+  bottom:12px;
+  background:rgba(255,255,255,0.92);
+  padding:6px 10px;
+  border-radius:999px;
+  font-weight:800;
+  font-size:12px;
+  color:#071426;
+  border:1px solid rgba(var(--accent-rgb),0.08);
+  box-shadow:0 6px 18px rgba(var(--accent-rgb),0.04);
+}
+
+/* hide initials on very small avatars if you prefer */
+@media (max-width:420px){
+  .initials{display:none}
+}
+
+.meta{display:flex;flex-direction:column;gap:6px}
+.name{font-weight:800;font-size:16px}
+.role{color:var(--muted);font-weight:700;font-size:13px}
+.bio{color:var(--muted);font-size:14px}
+.member-foot{margin-top:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tag{background:linear-gradient(180deg, rgba(var(--accent-rgb),0.08), rgba(var(--accent-rgb),0.04));padding:6px 10px;border-radius:999px;font-weight:700;font-size:12px;color:rgba(30,30,30,0.95);border:1px solid rgba(var(--accent-rgb),0.12);box-shadow: 0 4px 14px rgba(var(--accent-rgb),0.04)}
+.pill{padding:8px 12px;border-radius:999px;background:#fff;border:1px solid rgba(10,18,24,0.04);font-weight:700;cursor:pointer}
+.pill:focus{outline:3px solid rgba(var(--accent-rgb),0.14);outline-offset:2px}
+.small.muted{color:var(--muted);font-size:13px;text-decoration:none}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(6,12,18,0.6);display:flex;align-items:center;justify-content:center;padding:24px;z-index:120;opacity:0;pointer-events:none;transition:opacity .18s}
+.modal.open{opacity:1;pointer-events:auto}
+.modal-card{width:min(920px,96%);background:#fff;border-radius:12px;padding:20px;box-shadow:0 30px 60px rgba(6,12,20,0.12);display:grid;grid-template-columns:220px 1fr;gap:18px;align-items:start;position:relative}
+.modal-avatar{width:100%;height:220px;border-radius:8px;background:linear-gradient(180deg,#f9f6ee,#fff8e6);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:40px;color:#2b2208;border:2px solid rgba(var(--accent-rgb),0.12);overflow:hidden}
+.modal-avatar svg{width:92%;height:88%}
+.modal-right{position:relative}
+.modal h3{margin:0 0 6px;font-size:20px}
+.modal .role.muted{color:var(--muted);font-weight:700;margin-bottom:12px}
+.modal .close{position:absolute;right:0;top:-8px;background:transparent;border:0;font-weight:800;font-size:26px;cursor:pointer;padding:6px}
+.modal .modal-body{color:#0b2a33}
+.modal .modal-contact{margin-top:14px}
+</style>
+   
+<style>
+/* ------ container + visual helpers ------ */
+.advisors{
+  margin-top:36px;
+  padding:18px;
+  border-radius:12px;
+  background:linear-gradient(180deg,#fff,#fbf8f5);
+  box-shadow:var(--shadow);
+  position:relative;
+  overflow:visible;
+}
+
+/* fading edges */
+.advisors::before,.advisors::after{
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  width:86px;
+  pointer-events:none;
+  border-radius:12px;
+}
+.advisors::before{ left:0; background:linear-gradient(90deg,rgba(255,255,255,1),rgba(255,255,255,0)); }
+.advisors::after { right:0; background:linear-gradient(270deg,rgba(255,255,255,1),rgba(255,255,255,0)); }
+
+/* -------- track viewport (clip) -------- */
+.advisor-track{
+  overflow:hidden;                 /* clip moving inner content */
+  padding:8px 4px;
+  display:block;
+  position:relative;
+  -ms-overflow-style: none;        /* IE 10+ */
+  scrollbar-width: none;           /* Firefox */
+}
+.advisor-track::-webkit-scrollbar{ display: none; } /* Chrome/Safari */
+
+/* -------- inner flex strip (animated) -------- */
+.track-inner{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  /* width auto: the duplicated content makes the inner width ~ 200% of viewport */
+  will-change: transform;
+  /* animation: name duration timing-function infinite linear; duration adjustable */
+  animation: scroll-left 28s linear infinite;
+}
+
+/* pause when parent is hovered/focused (accessibility + UX) */
+.advisor-track:hover .track-inner,
+.advisor-track:focus .track-inner,
+.advisor-track:focus-within .track-inner {
+  animation-play-state: paused;
+}
+
+/* reduce motion support */
+@media (prefers-reduced-motion: reduce) {
+  .track-inner { animation: none; }
+}
+
+/* animation moves the inner strip left by 50% (duplicate copy length) */
+@keyframes scroll-left{
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* -------- cards (kept from your original, slightly tuned) -------- */
+.advisor-card{
+  flex: 0 0 220px;                 /* fixed card width so duplicated content lines up */
+  background:#fff;
+  border-radius:12px;
+  padding:12px;
+  box-shadow:0 12px 30px rgba(11,18,24,0.06);
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  scroll-snap-align:center;
+  border:1px solid rgba(var(--accent-rgb, 181,143,21),0.06);
+}
+
+.advisor-logo{
+  width:100%;
+  height:90px;
+  border-radius:8px;
+  background:#eef4f7;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:800;
+}
+
+/* small helper to make track focus visible for keyboard users */
+.advisor-track:focus{
+  outline: 3px solid rgba(0,0,0,0.06);
+  outline-offset: 4px;
+}
+/* ---------------------------
+   PHONE (small devices / phones)
+   Targets: up to ~639px wide
+   --------------------------- */
+@media (max-width: 639px) {
+  /* add breathing room on left/right edges */
+  .wrap,
+  .container,
+  main.wrap,
+  main.container {
+    padding-left: 20px;   /* increase side gutter on phones */
+    padding-right: 20px;
+  }
+
+  /* ensure sections have extra internal spacing */
+  section {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  /* team grid -> single column for readability */
+  .team-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .member {
+    padding: 14px;
+    border-radius: 10px;
+  }
+
+  .avatar {
+    height: 140px; /* slightly smaller portrait */
+  }
+
+  /* advisors — smaller cards to keep horizontal rhythm */
+  .advisor-card { flex: 0 0 180px; }
+  .advisor-track { padding: 8px 6px; }
+
+  /* modal adjustments to avoid edge-to-edge */
+  .modal-card { width: calc(100% - 36px); grid-template-columns: 1fr; padding: 16px; }
+
+  /* CTA / footer: preserve side breathing room */
+  .obf-cta-2026,
+  .obf-footer-2026,
+  .obf-features-2026,
+  .obf-quote-2026 {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+}
+
+/* ---------------------------
+   iPad / Tablet (portrait & landscape)
+   Targets: 640px — 1024px
+   --------------------------- */
+@media (min-width: 640px) and (max-width: 1024px) {
+  /* wider side gutters on tablets so content doesn't touch edges */
+  .wrap,
+  .container,
+  main.wrap,
+  main.container {
+    padding-left: 36px;
+    padding-right: 36px;
+  }
+
+  /* sections get a bit more horizontal breathing room */
+  section {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  /* team grid -> 2 columns for tablets */
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .member {
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .avatar {
+    height: 160px;
+  }
+
+  /* hero tweaks so visual balances with added side gutters */
+  .hero-grid { grid-template-columns: 1fr 320px; gap: 24px; }
+  .hero-visual { height: 260px; }
+
+  /* advisors slightly larger than phone but a bit smaller than desktop */
+  .advisor-card { flex: 0 0 200px; }
+  .advisor-track { padding: 8px 8px; }
+
+  /* modal width constrained but centered */
+  .modal-card { width: min(820px, 94%); grid-template-columns: 200px 1fr; padding: 20px; }
+
+  /* CTA / footer: keep consistent gutters */
+  .obf-cta-2026,
+  .obf-footer-2026,
+  .obf-features-2026,
+  .obf-quote-2026 {
+    padding-left: 28px !important;
+    padding-right: 28px !important;
+  }
+}
+</style>
+
+<script>
+/* Small JS to add extra accessibility niceties:
+   - pauses animation when track gets focus (keyboard)
+   - pauses on pointerdown (mobile touch while interacting)
+*/
+(function(){
+  const track = document.getElementById('advisor-track');
+  const inner = track && track.querySelector('.track-inner');
+  if (!track || !inner) return;
+
+  function setPaused(paused){
+    inner.style.animationPlayState = paused ? 'paused' : 'running';
+  }
+
+  // pointer interactions
+  track.addEventListener('pointerdown', () => setPaused(true));
+  track.addEventListener('pointerup', () => setPaused(false));
+  track.addEventListener('pointerleave', () => setPaused(false));
+
+  // keyboard focus
+  track.addEventListener('focusin', () => setPaused(true));
+  track.addEventListener('focusout', () => setPaused(false));
+
+  // When user prefers reduced motion, don't touch the animation state.
+  const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (mq.matches) {
+    inner.style.animation = 'none';
+  }
+})();
+</script>
+    
+
+  </main>
+
+  <!-- =========================
+       Replaced footer area: quote, features, CTA, and obf footer (from your code)
+       ========================= -->
+
+  <section class="obf-quote-2026" role="region" aria-labelledby="obf-quote-heading">
+    <style>
+      /* Strongly scoped quote block */
+      .obf-quote-2026{ width:100%; box-sizing:border-box; padding:36px 20px; background:transparent; font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, serif; }
+      .obf-quote-2026 .obf-quote-inner{ max-width:1200px; margin:0 auto; box-sizing:border-box; padding:18px 22px; }
+
+      /* The light panel */
+      .obf-quote-2026 .obf-quote-box{
+        position:relative;
+        background:#efece6;          /* light panel color */
+        padding:26px 28px 26px 54px; /* space for the vertical rule on the left */
+        border-radius:4px;
+        box-sizing:border-box;
+        overflow:visible;
+        border:2px solid rgba(var(--accent-rgb),0.12); /* added stronger gold border */
+      }
+
+      /* Short gold vertical rule drawn inside the panel on the left */
+      .obf-quote-2026 .obf-quote-box::before{
+        content:"";
+        position:absolute;
+        left:20px;
+        top:18px;
+        width:5px;                  /* thicker gold rule */
+        height:56px;
+        background:var(--accent);
+        border-radius:2px;
+        box-shadow:0 6px 18px rgba(var(--accent-rgb),0.10);
+      }
+
+      /* Quote text */
+      .obf-quote-2026 .obf-quote-text{
+        margin:0;
+        color:#122034;              /* dark navy text */
+        font-size:15px;
+        line-height:1.85;
+        max-width:1000px;
+        box-sizing:border-box;
+        hyphens:auto;
+        white-space:normal;
+      }
+
+      /* Optional slightly indented alignment on very wide screens to match visual spacing */
+      @media (min-width:1200px){
+        .obf-quote-2026 .obf-quote-inner{ padding-left:36px; padding-right:36px; }
+      }
+
+      /* Mobile adjustments */
+      @media (max-width:640px){
+        .obf-quote-2026{ padding:20px 14px; }
+        .obf-quote-2026 .obf-quote-box{ padding:18px 16px 18px 44px; }
+        .obf-quote-2026 .obf-quote-box::before{ left:14px; top:14px; height:44px; }
+        .obf-quote-2026 .obf-quote-text{ font-size:14px; line-height:1.6; }
+      }
+    </style>
+
+    <div class="obf-quote-inner">
+      <div class="obf-quote-box" role="note" aria-labelledby="obf-quote-heading">
+        <p id="obf-quote-heading" class="obf-quote-text">
+       Oakbridge Investment Holdings is backed by a diverse team seasoned operators, advisors and investors, who have extensive experience in partnering with and growing lower medium market businesses.
+        </p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- CTA block placed immediately above the footer. Strongly scoped class names + !important used throughout -->
+  <section class="obf-cta-2026" aria-labelledby="obf-cta-title" role="region">
+    <style>
+      :root{
+        --obf-cta-bg:#14283a !important;
+        --obf-cta-accent:var(--accent) !important;
+        --obf-cta-muted:#9fb0c6 !important;
+        --obf-cta-max-width:1200px !important;
+      }
+
+      /* CTA wrapper (full-width) */
+      .obf-cta-2026{ width:100% !important; background:var(--obf-cta-bg) !important; box-sizing:border-box !important; padding:64px 20px !important; display:flex !important; justify-content:center !important; margin-bottom: -5vh; align-items:center !important; }
+
+      /* CTA inner container */
+      .obf-cta-2026 .obf-cta-inner{ max-width:var(--obf-cta-max-width) !important; width:100% !important; text-align:center !important; box-sizing:border-box !important; padding:10px 24px !important; }
+
+      /* Title */
+      .obf-cta-2026 .obf-cta-title{ color:var(--obf-cta-accent) !important; font-family: Georgia, "Times New Roman", Times, serif !important; font-size:32px !important; line-height:1.15 !important; margin:0 0 12px 0 !important; font-weight:700 !important; letter-spacing:0.6px !important; }
+
+      /* Subtitle / small print */
+      .obf-cta-2026 .obf-cta-sub{ color:var(--obf-cta-muted) !important; font-size:13px !important; line-height:1.6 !important; margin:0 0 22px 0 !important; }
+
+      /* Button */
+      .obf-cta-2026 .obf-cta-btn{ display:inline-block !important; background:var(--obf-cta-accent) !important; color:#081225 !important; border:0 !important; padding:12px 26px !important; font-size:15px !important; font-weight:600 !important; text-decoration:none !important; border-radius:4px !important; box-shadow:0 1px 0 rgba(0,0,0,0.12) !important; transition:transform .12s ease, box-shadow .12s ease !important; cursor:pointer !important; border:2px solid rgba(var(--accent-rgb),0.14) !important; }
+
+      .obf-cta-2026 .obf-cta-btn:focus{ outline:3px solid rgba(211,171,27,0.2) !important; outline-offset:2px !important; }
+      .obf-cta-2026 .obf-cta-btn:hover{ transform:translateY(-2px) !important; box-shadow:0 6px 20px rgba(0,0,0,0.32) !important; }
+
+      /* small arrow inside button */
+      .obf-cta-2026 .obf-cta-btn .obf-arrow{ margin-left:10px !important; display:inline-block !important; transform:translateY(1px) !important; }
+
+    /* Responsive sizing */
+  @media (max-width:900px){
+    .obf-cta-2026{ padding:56px 16px !important; }
+    .obf-cta-2026 .obf-cta-title{ font-size:26px !important; }
+  }
+  @media (max-width:520px){
+    .obf-cta-2026{ padding:44px 14px !important; margin-top:6px !important; } /* reduced top gap on phone screens so the CTA sits higher */
+    .obf-cta-2026 .obf-cta-title{ font-size:20px !important; }
+    .obf-cta-2026 .obf-cta-btn{ width:100% !important; display:block !important; padding:12px 18px !important; }
+  }
+
+      
+    </style>
+
+    <div class="obf-cta-inner">
+      <h2 id="obf-cta-title" class="obf-cta-title">Ready to speak with the team?</h2>
+      <p class="obf-cta-sub">All conversations are strictly confidential.</p>
+      <a class="obf-cta-btn" href="index.html.#contact" role="button" aria-label="Get in touch with Oakbridge">
+        Get In Touch <span class="obf-arrow">→</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer (unchanged unique footer block provided) -->
+  <footer class="obf-footer-2026" role="contentinfo" aria-label="Site footer">
+    <style>
+      :root{
+        --obf-bg:#14283a !important;
+        --obf-muted:#9fb0c6 !important;
+        --obf-muted-2:#7e95a8 !important;
+        --obf-accent:var(--accent) !important;
+        --obf-divider:rgba(255,255,255,0.03) !important;
+        --obf-max-width:1200px !important;
+      }
+
+      /* wrapper */
+      .obf-footer-2026{ width:100% !important; background:var(--obf-bg) !important; color:var(--obf-muted) !important; box-sizing:border-box !important; padding:56px 28px 36px !important; font-family:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial !important; -webkit-font-smoothing:antialiased !important; -moz-osx-font-smoothing:grayscale !important; }
+
+      /* container/grid */
+      .obf-footer-2026 .obf-container{ max-width:var(--obf-max-width) !important; margin:0 auto !important; display:grid !important; grid-template-columns: 1fr 360px 320px !important; gap:28px 40px !important; align-items:start !important; box-sizing:border-box !important; }
+
+      /* left: brand */
+      .obf-footer-2026 .obf-brand{ display:flex !important; flex-direction:column !important; gap:16px !important; }
+      .obf-footer-2026 .obf-logo{ font-family:Georgia, "Times New Roman", Times, serif !important; color:var(--obf-accent) !important; letter-spacing:6px !important; font-weight:700 !important; font-size:20px !important; text-transform:uppercase !important; line-height:1 !important; }
+      .obf-footer-2026 .obf-tagline{ color:var(--obf-muted) !important; max-width:520px !important; font-size:15px !important; line-height:1.6 !important; margin:0 !important; opacity:0.95 !important; }
+
+      /* center: navigation (left-aligned so first letters line up) */
+      .obf-footer-2026 .obf-nav{ display:flex !important; flex-direction:column !important; align-items:flex-start !important; text-align:left !important; }
+      .obf-footer-2026 .obf-nav .obf-nav-title{ color:#6a8190 !important; font-size:13px !important; letter-spacing:1.2px !important; text-transform:uppercase !important; margin-bottom:18px !important; align-self:flex-start !important; }
+      .obf-footer-2026 .obf-nav ul{ list-style:none !important; margin:0 !important; padding:0 !important; display:flex !important; flex-direction:column !important; gap:6px !important; width:100% !important; box-sizing:border-box !important; }
+      .obf-footer-2026 .obf-nav li{ display:block !important; margin:0 !important; padding:0 !important; width:100% !important; box-sizing:border-box !important; }
+      .obf-footer-2026 .obf-nav a{ display:block !important; width:100% !important; color:var(--obf-muted) !important; text-decoration:none !important; padding:6px 0 !important; padding-left:0 !important; margin:0 !important; font-size:16px !important; transition:color .15s ease !important; white-space:normal !important; box-sizing:border-box !important; text-align:left !important; border-left:4px solid rgba(var(--accent-rgb),0.06) !important; padding-left:12px !important; }
+      .obf-footer-2026 .obf-nav a:hover{ color:#ffffff !important; }
+
+      /* right: contact */
+      .obf-footer-2026 .obf-contact{ text-align:right !important; }
+      .obf-footer-2026 .obf-contact .obf-contact-title{ color:#6a8190 !important; font-size:13px !important; letter-spacing:1.2px !important; text-transform:uppercase !important; margin-bottom:18px !important; }
+      .obf-footer-2026 .obf-contact .obf-contact-info{ margin:0 !important; font-size:15px !important; line-height:1.8 !important; color:var(--obf-muted) !important; }
+      .obf-footer-2026 .obf-contact .obf-contact-info a{ color:var(--obf-muted) !important; text-decoration:none !important; border-bottom:2px solid rgba(var(--accent-rgb),0.06); padding-bottom:2px; }
+      .obf-footer-2026 .obf-contact .obf-contact-info a:hover{ color:#fff !important; text-decoration:underline !important; border-color:rgba(var(--accent-rgb),0.16); }
+
+      /* divider + bottom small print */
+      .obf-footer-2026 .obf-divider{ border-top:1px solid var(--obf-divider) !important; margin-top:36px !important; margin-bottom:22px !important; }
+      .obf-footer-2026 .obf-bottom{ max-width:var(--obf-max-width) !important; margin:0 auto !important; padding:0 28px !important; box-sizing:border-box !important; display:flex !important; justify-content:space-between !important; gap:20px !important; align-items:flex-start !important; color:var(--obf-muted-2) !important; font-size:13px !important; line-height:1.6 !important; flex-wrap:wrap !important; }
+
+      /* responsive */
+      @media (max-width:1000px){
+        .obf-footer-2026 .obf-container{ grid-template-columns: 1fr 1fr !important; }
+        .obf-footer-2026 .obf-contact{ text-align:left !important; }
+        .obf-footer-2026 .obf-nav{ text-align:left !important; align-items:flex-start !important; }
+      }
+      @media (max-width:720px){
+        .obf-footer-2026{ padding:36px 18px 28px !important; }
+        .obf-footer-2026 .obf-container{ grid-template-columns: 1fr !important; gap:20px !important; }
+        .obf-footer-2026 .obf-brand{ order:0 !important; }
+        .obf-footer-2026 .obf-nav{ order:1 !important; }
+        .obf-footer-2026 .obf-contact{ order:2 !important; text-align:left !important; }
+        .obf-footer-2026 .obf-bottom{ padding:0 18px !important; flex-direction:column !important; align-items:flex-start !important; gap:12px !important; }
+        .obf-footer-2026 .obf-contact .obf-contact-title, .obf-footer-2026 .obf-nav .obf-nav-title { margin-bottom:12px !important; }
+        .obf-footer-2026 .obf-nav a { padding:6px 0 !important; }
+      }
+    </style>
+
+    <div class="obf-container">
+      <!-- LEFT -->
+      <div class="obf-brand" aria-label="About Oakbridge">
+        <div class="obf-logo">OAKBRIDGE</div>
+        <p class="obf-tagline">Oakbridge is an operator-led acquisitions company partnering with business owners who are ready to transition, preserving their legacy while supporting long-term growth.</p>
+      </div>
+
+      <!-- CENTER -->
+      <nav class="obf-nav" aria-label="Footer navigation">
+        <div class="obf-nav-title">Navigation</div>
+        <ul>
+          <li><a href="index.html#home" class="obf-link">Home</a></li>
+        <li><a href="index.html#why" class="obf-link">Why Partner With Us</a></li>
+        <li><a href="index.html#criteria" class="obf-link">Our Criteria</a></li>
+        <li><a href="team.html" class="obf-link">Meet our Founders</a></li>
+        <li><a href="index.html#contact" class="obf-link">Contact Us</a></li>
+        </ul>
+      </nav>
+
+   <div class="obf-contact" aria-label="Contact">
+  <div class="obf-contact-title">Contact</div>
+  <p class="obf-contact-info">
+    <a href="mailto:hello@oakbridgeholdings.co.uk" class="obf-link">info@oakbridgeih.co.uk</a><br>
+    <a href="tel:+447769380286" class="obf-link">+44 7769 380286</a><br>
+    Registered in England &amp; Wales
+  </p>
+</div>
+  </div>
+
+    <div class="obf-divider" role="separator" aria-hidden="true"></div>
+
+    <div class="obf-bottom" aria-hidden="false">
+      <div>© 2025 Oakbridge Investment Holdings Limited. Registered in England &amp; Wales.</div>
+    
+    </div>
+  </footer>
+
+  <script>
+   
+
+    // minimal debounce
+    function debounce(fn, wait = 180){ let t; return (...args) => { clearTimeout(t); t = setTimeout(()=>fn(...args), wait); }; }
+
+    // LAZY IMAGE LOADER (reusable)
+    function initLazy() {
+      const lazy = document.querySelectorAll('img.lazy');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries, obs) => {
+          entries.forEach(e => {
+            if (e.isIntersecting) {
+              const img = e.target;
+              img.src = img.getAttribute('data-src');
+              img.classList.remove('lazy');
+              obs.unobserve(img);
+            }
+          });
+        }, {rootMargin: '150px'});
+        lazy.forEach(i => io.observe(i));
+      } else {
+        lazy.forEach(i => { i.src = i.getAttribute('data-src'); i.classList.remove('lazy'); });
+      }
+    }
+
+    // FILTER / SEARCH combined logic
+    const grid = document.getElementById('team-grid');
+    const items = Array.from(grid.querySelectorAll('.member'));
+    const pills = Array.from(document.querySelectorAll('.pill[data-filter]'));
+    const searchInput = document.getElementById('search');
+    const resultsCount = document.getElementById('results-count');
+
+    function getActiveFilter(){
+      const active = pills.find(p => p.getAttribute('aria-pressed') === 'true');
+      return active ? active.getAttribute('data-filter') : 'all';
+    }
+
+    function applySearchAndFilter(){
+      const q = (searchInput.value || '').trim().toLowerCase();
+      const filter = getActiveFilter();
+      let visible = 0;
+      items.forEach(item => {
+        const text = (item.textContent || '').toLowerCase();
+        const tags = (item.getAttribute('data-tags') || '').toLowerCase();
+        const matchesFilter = (filter === 'all') || tags.includes(filter);
+        const matchesSearch = q === '' || text.includes(q);
+        const show = matchesFilter && matchesSearch;
+        item.style.display = show ? 'flex' : 'none';
+        if (show) visible++;
+      });
+      resultsCount.textContent = `Showing ${visible} person${visible === 1 ? '' : 's'}`;
+      resultsCount.setAttribute('aria-live','polite');
+    }
+
+    // wire filter pills
+    pills.forEach(p => {
+      p.addEventListener('click', () => {
+        pills.forEach(x => { x.classList.remove('active'); x.setAttribute('aria-pressed','false'); });
+        p.classList.add('active');
+        p.setAttribute('aria-pressed','true');
+        applySearchAndFilter();
+      });
+    });
+
+    // search input (debounced)
+    searchInput.addEventListener('input', debounce(applySearchAndFilter, 160));
+
+    // modal with focus trap
+    const modal = document.getElementById('bio-modal');
+    const modalClose = document.getElementById('modal-close');
+    let lastFocused = null;
+
+    function trapFocus(container, e) {
+      const focusable = Array.from(container.querySelectorAll('a[href], button:not([disabled]), input, [tabindex]:not([tabindex="-1"])'))
+        .filter(n => n.offsetParent !== null);
+      if (!focusable.length) return;
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      if (e.key === 'Tab') {
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    }
+
+    function openModal(key) {
+      const data = bios[key];
+      if (!data) return;
+      document.getElementById('modal-name').textContent = data.name;
+      document.getElementById('modal-role').textContent = data.role;
+      document.getElementById('modal-bio').textContent = data.bio;
+      document.getElementById('modal-avatar').textContent = data.avatar;
+      document.getElementById('modal-email').href = 'mailto:' + data.email;
+      document.getElementById('modal-link').href = data.linkedin || '#';
+
+      lastFocused = document.activeElement;
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden','false');
+      document.documentElement.style.overflow = 'hidden';
+      setTimeout(()=> {
+        const focusable = modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+        if (focusable.length) focusable[0].focus();
+      }, 40);
+
+      function keyHandler(e) {
+        if (e.key === 'Escape') closeModal();
+        trapFocus(modal, e);
+      }
+      modal._keyHandler = keyHandler;
+      document.addEventListener('keydown', keyHandler);
+    }
+
+    function closeModal(){
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden','true');
+      document.documentElement.style.overflow = '';
+      if (lastFocused) lastFocused.focus();
+      if (modal._keyHandler) document.removeEventListener('keydown', modal._keyHandler);
+    }
+
+    // wire view-bio buttons
+    document.querySelectorAll('[data-bio]').forEach(btn => {
+      btn.addEventListener('click', () => openModal(btn.getAttribute('data-bio')));
+    });
+    modalClose.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+    // allow Enter on member to open bio
+    items.forEach(item => {
+      item.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          const key = item.getAttribute('data-key');
+          if (key) openModal(key);
+        }
+      });
+    });
+
+    // advisor track controls
+    const advTrack = document.getElementById('advisor-track');
+    document.getElementById('adv-prev').addEventListener('click', ()=> advTrack.scrollBy({left:-260,behavior:'smooth'}));
+    document.getElementById('adv-next').addEventListener('click', ()=> advTrack.scrollBy({left:260,behavior:'smooth'}));
+    advTrack.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') advTrack.scrollBy({left:260,behavior:'smooth'});
+      if (e.key === 'ArrowLeft') advTrack.scrollBy({left:-260,behavior:'smooth'});
+    });
+
+    // initial state: lazy load + apply filter
+    window.addEventListener('load', () => {
+      initLazy();
+      applySearchAndFilter();
+
+      // small screen reader hint (short-lived)
+      const srHint = document.createElement('div');
+      srHint.style.position = 'absolute';
+      srHint.style.left = '-9999px';
+      srHint.setAttribute('aria-hidden','false');
+      srHint.textContent = 'Use search and the filter buttons to narrow the team. Press Enter on a card to open a detailed bio. Escape closes modal.';
+      document.body.appendChild(srHint);
+      setTimeout(()=> srHint.remove(), 3000);
+    });
+
+    // respect reduced motion
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.style.scrollBehavior = 'auto';
+    }
+
+    // keyboard nav for pills
+    (function pillKeyboardNav(){
+      const btns = pills;
+      btns.forEach((btn, idx) => {
+        btn.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') { btns[(idx+1) % btns.length].focus(); }
+          if (e.key === 'ArrowLeft') { btns[(idx-1+btns.length) % btns.length].focus(); }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
